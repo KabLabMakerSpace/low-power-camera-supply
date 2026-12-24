@@ -1,0 +1,6 @@
+dist/
+*.stl
+*.csg
+*.echo
+*.log
+.DS_Store
