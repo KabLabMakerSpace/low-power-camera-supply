@@ -4,3 +4,5 @@ dist/
 *.echo
 *.log
 .DS_Store
+scad/_fit_check_*.scad
+scad/_fit_check_*.stl

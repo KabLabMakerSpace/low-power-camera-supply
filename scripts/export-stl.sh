@@ -21,17 +21,18 @@ run_openscad() {
 
 render() {
   local scad="$1"
-  local part="$2"
-  local out="$3"
+  local out="$2"
+  shift 2
   echo "Rendering ${out} (preset=${PRESET})"
-  run_openscad -o "${out}" -D "part=\"${part}\"" -D "module_preset=\"${PRESET}\"" "${scad}"
+  run_openscad -o "${out}" -D "module_preset=\"${PRESET}\"" "$@" "${scad}"
 }
 
-render "${ROOT}/scad/weatherproof_enclosure.scad" base   "${DIST}/weatherproof_base.stl"
-render "${ROOT}/scad/weatherproof_enclosure.scad" lid    "${DIST}/weatherproof_lid.stl"
-render "${ROOT}/scad/weatherproof_enclosure.scad" gasket "${DIST}/weatherproof_gasket.stl"
-render "${ROOT}/scad/tpost_mount.scad"            front  "${DIST}/tpost_mount_front.stl"
-render "${ROOT}/scad/tpost_mount.scad"            clamp  "${DIST}/tpost_mount_clamp.stl"
-render "${ROOT}/scad/tpost_wyze_v3_mount.scad"    front  "${DIST}/tpost_wyze_v3_front.stl"
+render "${ROOT}/scad/weatherproof_base.scad"     "${DIST}/weatherproof_base.stl"
+render "${ROOT}/scad/weatherproof_lid.scad"      "${DIST}/weatherproof_lid.stl"
+render "${ROOT}/scad/weatherproof_gasket.scad"   "${DIST}/weatherproof_gasket.stl"
+render "${ROOT}/scad/tpost_mount.scad"           "${DIST}/tpost_mount_collar.stl"
+render "${ROOT}/scad/tpost_lock_pin.scad"        "${DIST}/tpost_lock_pin.stl"
+render "${ROOT}/scad/tpost_wyze_v3_collar.scad"  "${DIST}/tpost_wyze_v3_collar.stl"
+render "${ROOT}/scad/tpost_wyze_v3_shelf.scad"   "${DIST}/tpost_wyze_v3_shelf.stl"
 
 echo "Wrote enclosure and T-post STLs to ${DIST}"
