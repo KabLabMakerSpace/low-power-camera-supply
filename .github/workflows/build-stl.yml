@@ -1,0 +1,113 @@
+name: Build STL
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: "Release version to publish (example: v1.0.0). Leave empty to only upload artifacts."
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install OpenSCAD
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openscad xvfb admesh
+
+      - name: Render default preset STLs
+        env:
+          PRESET: pd65w_standard
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+
+          render() {
+            local scad="$1"
+            local part="$2"
+            local stl="$3"
+            local log="${stl%.stl}.log"
+            xvfb-run -a openscad \
+              -o "${stl}" \
+              -D "part=\"${part}\"" \
+              -D "module_preset=\"${PRESET}\"" \
+              "${scad}" \
+              >"${log}" 2>&1
+            cat "${log}"
+            if grep -Eiq 'WARNING|ERROR:' "${log}"; then
+              echo "OpenSCAD reported warnings or errors for ${stl}"
+              exit 1
+            fi
+            admesh "${stl}" | tee "${stl%.stl}.admesh"
+            if ! grep -Eq 'Total disconnected facets[[:space:]]+:[[:space:]]+0[[:space:]]+0' "${stl%.stl}.admesh"; then
+              echo "STL is not a closed manifold: ${stl}"
+              exit 1
+            fi
+          }
+
+          render scad/weatherproof_enclosure.scad base   dist/weatherproof_base.stl
+          render scad/weatherproof_enclosure.scad lid    dist/weatherproof_lid.stl
+          render scad/weatherproof_enclosure.scad gasket dist/weatherproof_gasket.stl
+          render scad/tpost_mount.scad            front  dist/tpost_mount_front.stl
+          render scad/tpost_mount.scad            clamp  dist/tpost_mount_clamp.stl
+          render scad/tpost_wyze_v3_mount.scad    front  dist/tpost_wyze_v3_front.stl
+
+          python3 scripts/check_stl.py \
+            dist/weatherproof_base.stl \
+            dist/weatherproof_lid.stl \
+            dist/weatherproof_gasket.stl \
+            dist/tpost_mount_front.stl \
+            dist/tpost_mount_clamp.stl \
+            dist/tpost_wyze_v3_front.stl
+
+      - name: Upload STL artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stl-pd65w_standard
+          path: |
+            dist/weatherproof_base.stl
+            dist/weatherproof_lid.stl
+            dist/weatherproof_gasket.stl
+            dist/tpost_mount_front.stl
+            dist/tpost_mount_clamp.stl
+            dist/tpost_wyze_v3_front.stl
+          if-no-files-found: error
+
+      - name: Resolve release version
+        id: rel
+        run: |
+          version=""
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            version="${GITHUB_REF_NAME}"
+          elif [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            version="${{ github.event.inputs.release_version }}"
+          fi
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+
+      - name: Publish GitHub Release
+        if: steps.rel.outputs.version != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.rel.outputs.version }}
+          name: ${{ steps.rel.outputs.version }}
+          files: |
+            dist/weatherproof_base.stl
+            dist/weatherproof_lid.stl
+            dist/weatherproof_gasket.stl
+            dist/tpost_mount_front.stl
+            dist/tpost_mount_clamp.stl
+            dist/tpost_wyze_v3_front.stl
+          generate_release_notes: true
+          fail_on_unmatched_files: true
