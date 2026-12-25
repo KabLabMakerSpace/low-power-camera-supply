@@ -2,7 +2,8 @@
 // Shared weatherproof enclosure dimensions and mounting-ear hole layout.
 // Include AFTER the parent file assigns module_preset, board, wall, and related
 // customizer values. tpost_mount.scad includes this so its front-plate holes
-// stay locked to weatherproof_enclosure.scad.
+// stay locked to the weatherproof box. weatherproof_lib.scad includes this
+// after weatherproof_params.scad.
 // =============================================================================
 
 mod_len = (module_preset == "pd65w_dc")     ? 44.0 :

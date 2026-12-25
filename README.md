@@ -1,12 +1,12 @@
 # Low-power camera supply enclosure
 
-Weatherproof 3D-printed OpenSCAD enclosure for a small USB-C fast-charge buck module. The module takes USB-C power in and feeds a low-voltage DC camera line through screw terminals. Matching T-post clamps hold the power box and a Wyze Cam v3 on a standard US studded fence post.
+Weatherproof 3D-printed OpenSCAD enclosure for a small USB-C fast-charge buck module. The module takes USB-C power in and feeds a low-voltage DC camera line through screw terminals. Matching T-post collars hold the power box and a Wyze Cam v3 on a standard US studded fence post.
 
 The default build is the **PD65W step-down module without a DC barrel jack** (`pd65w_standard`, 32 × 20 mm). That is the 10-pack from AliExpress order 8216757311009078. Other presets and custom caliper measurements stay available.
 
 ## Module presets
 
-Set `module_preset` at the top of [`scad/weatherproof_enclosure.scad`](scad/weatherproof_enclosure.scad) (OpenSCAD Customizer or `-D`):
+Set `module_preset` in [`scad/weatherproof_params.scad`](scad/weatherproof_params.scad) (or pass `-D 'module_preset="..."'`). The standalone base, lid, and gasket files all include that shared parameter file:
 
 | Preset | Board | Notes |
 | --- | --- | --- |
@@ -36,10 +36,29 @@ USB-C stays on the opposite end. In the default `internal_gland` mode the USB-C 
 
 ## Weatherproofing hardware
 
+Print the three weatherproof parts from their standalone files:
+
+| File | STL | Print orientation |
+| --- | --- | --- |
+| [`scad/weatherproof_base.scad`](scad/weatherproof_base.scad) | `weatherproof_base.stl` | Floor on the bed |
+| [`scad/weatherproof_lid.scad`](scad/weatherproof_lid.scad) | `weatherproof_lid.stl` | Roof on the bed, drip skirt pointing up |
+| [`scad/weatherproof_gasket.scad`](scad/weatherproof_gasket.scad) | `weatherproof_gasket.stl` | Gasket flat on the bed |
+
+[`scad/weatherproof_enclosure.scad`](scad/weatherproof_enclosure.scad) is only an exploded / assembled preview. Shared sizes live in [`scad/weatherproof_params.scad`](scad/weatherproof_params.scad) and [`scad/weatherproof_lib.scad`](scad/weatherproof_lib.scad).
+
 Print the base and lid in PETG or ASA. Seal the lid with either:
 
 - **2.0 mm silicone O-ring cord** pressed into the perimeter groove, or
-- the printable **TPU gasket** exported from the same SCAD file
+- the printable **TPU gasket** from `weatherproof_gasket.scad`
+
+The lid drip skirt is sized with FDM fit clearance so the printed cover drops onto the base without binding:
+
+- `lid_skirt_clearance = 0.70` — XY gap between the base outer wall and the lid skirt (was 0.35 mm)
+- `lid_ear_clearance = 0.70` — gap around the bolt-ear hulls in the skirt notches (was a 0.40 mm cylinder that did not clear the ear-to-wall blend)
+- `lid_tongue_clearance = 0.40` — XY gap each side between the compression tongue and the gasket groove (was 0.30 mm)
+- `drip_overhang = 2.4` — roof overhang (was 2.0 mm) so the skirt wall stays about 1.7 mm thick after the looser fit
+
+If a printed lid still drags, raise `lid_skirt_clearance` in `weatherproof_params.scad` and reprint the lid. Screw holes stay on the same bolt-ear centers, and the gasket groove / tongue still compress the seal.
 
 Close the lid with **four M3 screws** in the external flanges. Those screws sit outside the gasket so the holes are not a leak path. Use M3×10 or M3×12. The default base holes are 2.9 mm for self-tapping into plastic; change `screw_tap_d` to 4.2 mm if you install M3 heat-set inserts.
 
@@ -54,42 +73,44 @@ Tighten each gland onto the cable jacket. Leave a drip loop on both cables so wa
 
 ## T-post mounts
 
-Two front plates share one rear clamp saddle and the same two-bolt spacing:
+The power box and Wyze Cam v3 now use a compact wrap-around collar instead of a two-piece bolted saddle. Each collar is a rounded ring with a T-shaped interior cutout that slides over a standard US studded T-post, plus a flat front lug for the mounting bolts. Shared collar geometry lives in [`scad/tpost_collar_common.scad`](scad/tpost_collar_common.scad).
 
 | File | Printed parts | Purpose |
 | --- | --- | --- |
-| [`scad/tpost_mount.scad`](scad/tpost_mount.scad) | `tpost_mount_front.stl`, `tpost_mount_clamp.stl` | Holds the weatherproof power box |
-| [`scad/tpost_wyze_v3_mount.scad`](scad/tpost_wyze_v3_mount.scad) | `tpost_wyze_v3_front.stl` | Holds a Wyze Cam v3. Reuse `tpost_mount_clamp.stl` |
+| [`scad/tpost_mount.scad`](scad/tpost_mount.scad) | `tpost_mount_collar.stl` | Holds the weatherproof power box |
+| [`scad/tpost_wyze_v3_collar.scad`](scad/tpost_wyze_v3_collar.scad) | `tpost_wyze_v3_collar.stl` | Collar and 1/4"-20 lug for the camera |
+| [`scad/tpost_wyze_v3_shelf.scad`](scad/tpost_wyze_v3_shelf.scad) | `tpost_wyze_v3_shelf.stl` | Horizontal Wyze shelf that bolts to the camera collar |
+| [`scad/tpost_lock_pin.scad`](scad/tpost_lock_pin.scad) | `tpost_lock_pin.stl` | Pin that locks a collar under a T-post stud |
 
-Both clamps fit a typical 1.25–1.33 lb/ft US studded T-post (about 36–38 mm face, 34–36 mm stem depth, 4.5–5 mm web). A stud pocket and lip on the front plate drop over a T-post stud so the bracket cannot slide down. The two-piece design wraps the post from the side, so you do not have to slide the mount over the top of a tall post.
+[`scad/tpost_wyze_v3_mount.scad`](scad/tpost_wyze_v3_mount.scad) is an assembly preview of the camera collar, shelf, and pin.
+
+Both collars fit a typical 1.25–1.33 lb/ft US studded T-post (about 36–38 mm face, 34–36 mm stem depth, 4.5–5 mm web). Slide the collar down from the top of the post. A stud channel lets the ring pass the nubs. When the collar is at the desired height, push the printed lock pin through the collar slot so it sits under a stud and the mount cannot slide down.
 
 ### `tpost_clearance` and mushroomed tops
 
-Driven T-posts are often mushroomed at the top. Both mount files expose:
+Driven T-posts are often mushroomed at the top. Both collar files expose:
 
-- **`tpost_clearance = 4.0`** — extra millimeters around the T-post cross-section. The stem channel and face opening are oversized by this amount, and the channel ends are chamfered / flared so the open clamp can slide over a battered top, thick paint, or a slight bend.
-- **`clamp_gap = 7.0`** — nominal gap left between the front plate and rear saddle when the bolts are snug on a standard post (6–8 mm is the intended range). That gap is bolt travel: loosen the nuts to clear a mushroomed top, then cinch the halves down on the shaft.
+- **`tpost_clearance = 4.0`** — extra millimeters around the T-post cross-section. The T-cutout is oversized by this amount, and the entry end is flared so the collar can slide over a battered top, thick paint, or a slight bend.
 
-If a particular post is badly mushroomed or heavily painted, raise `tpost_clearance` to 5–6 mm and reprint. After the clamp is on the shaft, tighten the two **M5, M6, or 1/4"-20** bolts until the post is locked. Optional zip-tie or hose-clamp slots on the plates take a heavy zip tie as a backup.
-
-`clamp_bolt_d` defaults to 5.5 mm for M5. Use 6.6 mm for M6 or 6.8 mm for 1/4"-20.
+If a particular post is badly mushroomed or heavily painted, raise `tpost_clearance` to 5–6 mm and reprint. After the collar is at the desired height, install the lock pin under a stud.
 
 ### Power-box orientation
 
-`tpost_mount.scad` reads the same `module_preset` as the weatherproof box, so the front-plate holes stay on the enclosure mounting-ear spacing (about 48 mm for the default `pd65w_standard` box). Screw the box to the plate with M4 or #8 screws through the two bottom ears.
+`tpost_mount.scad` reads the same `module_preset` as the weatherproof box, so the lug holes stay on the enclosure mounting-ear spacing (about 48 mm for the default `pd65w_standard` box). Screw the box to the lug with M4 or #8 screws through the two bottom ears.
 
 Recommended outdoor orientation:
 
-1. Clamp the power box **below** the camera, lid facing out, box standing vertical.
+1. Mount the power box **below** the camera, lid facing out, box standing vertical.
 2. Put the **PG7 low-voltage gland at the bottom** and the USB-C gland at the top.
 3. Leave a drip loop on the USB-C lead and on the camera power cable so water drips off below each gland.
 
 ### Wyze Cam v3 shelf
 
-`tpost_wyze_v3_front.stl` is a gusseted horizontal shelf about 52 × 52 mm, matching the camera body. It has:
+`tpost_wyze_v3_shelf.stl` is a gusseted horizontal shelf about 52 × 52 mm, matching the camera body. It has:
 
 - a **41 mm × 1.5 mm** recessed pocket for the magnetic base or the included ~40 mm steel disc
 - a center **1/4"-20 clearance hole (6.8 mm)** so you can bolt the camera’s 1/4"-20 thread, add a small swivel, or screw the steel disc down
+- a rear tab with a matching **1/4"-20** hole that bolts to the camera collar lug
 - a side slot for the USB power pigtail, zip-tied so the cable runs down to the power box
 
 The shelf has no visor or hood. Keep the lens open so the wide field of view is not blocked and IR light is not bounced back into the camera.
@@ -101,8 +122,8 @@ Mount the camera above the power box, shelf level, lens pointing at the area you
 - Material: **PETG or ASA** (ASA if the parts sit in direct sun)
 - Layer height: 0.20 mm
 - Perimeters: **4 or more**
-- Infill: 30–40% (50% for the T-post clamp halves)
-- Supports: none for the default orientations (enclosure base floor down, lid roof down, power-box T-post plate with the stud groove up, Wyze shelf on the bed with the back plate standing, rear clamp with the channel up)
+- Infill: 30–40% (50% for the T-post collars)
+- Supports: none for the default orientations (weatherproof base floor down, weatherproof lid roof down, gasket flat, T-post collars with the post axis vertical and the flared entry on the bed, Wyze shelf flat on the bed, lock pin flat on the bed)
 - Gasket: TPU, 0.20 mm layers, 100% infill, or skip it and use silicone cord
 
 ## Export STLs locally
@@ -113,6 +134,7 @@ Install OpenSCAD, then from the repo root:
 make
 # or
 ./scripts/export-stl.sh pd65w_standard
+make check
 ```
 
 That writes:
@@ -120,9 +142,12 @@ That writes:
 - `dist/weatherproof_base.stl`
 - `dist/weatherproof_lid.stl`
 - `dist/weatherproof_gasket.stl`
-- `dist/tpost_mount_front.stl`
-- `dist/tpost_mount_clamp.stl`
-- `dist/tpost_wyze_v3_front.stl`
+- `dist/tpost_mount_collar.stl`
+- `dist/tpost_lock_pin.stl`
+- `dist/tpost_wyze_v3_collar.stl`
+- `dist/tpost_wyze_v3_shelf.stl`
+
+`make check` also confirms the three weatherproof STLs are present, sit on the print bed, and that the assembled lid and gasket do not collide with the base.
 
 Other presets:
 
@@ -137,33 +162,55 @@ One-off OpenSCAD export:
 
 ```bash
 openscad -o dist/weatherproof_base.stl \
-  -D 'part="base"' \
   -D 'module_preset="pd65w_standard"' \
-  scad/weatherproof_enclosure.scad
+  scad/weatherproof_base.scad
 
-openscad -o dist/tpost_mount_clamp.stl \
-  -D 'part="clamp"' \
+openscad -o dist/weatherproof_lid.stl \
+  -D 'module_preset="pd65w_standard"' \
+  scad/weatherproof_lid.scad
+
+openscad -o dist/weatherproof_gasket.stl \
+  -D 'module_preset="pd65w_standard"' \
+  scad/weatherproof_gasket.scad
+
+openscad -o dist/tpost_mount_collar.stl \
+  -D 'module_preset="pd65w_standard"' \
   scad/tpost_mount.scad
+
+openscad -o dist/tpost_wyze_v3_collar.stl \
+  scad/tpost_wyze_v3_collar.scad
+
+openscad -o dist/tpost_wyze_v3_shelf.stl \
+  scad/tpost_wyze_v3_shelf.scad
 ```
 
 On a headless machine, prefix OpenSCAD with `xvfb-run -a`.
 
 ## Download STLs from GitHub
 
-Pushes and pull requests run [`.github/workflows/build-stl.yml`](.github/workflows/build-stl.yml), which renders the default `pd65w_standard` enclosure parts and both T-post mounts, then stores them as workflow artifacts.
+Pushes and pull requests run [`.github/workflows/build-stl.yml`](.github/workflows/build-stl.yml), which renders the default `pd65w_standard` weatherproof base, lid, and gasket from their standalone SCAD files, plus both T-post mounts, then stores them as workflow artifacts.
 
 Tagged releases (`v*`) and a manual **workflow_dispatch** run with `release_version` (for example `v1.0.0`) publish those STLs on the GitHub Release for that version. Download them from the repository Releases page if you do not want to run OpenSCAD yourself.
 
 ## Project layout
 
 ```
-scad/weatherproof_enclosure.scad   outdoor sealed box, lid, TPU gasket
+scad/weatherproof_base.scad        outdoor sealed box base, floor on the bed
+scad/weatherproof_lid.scad         weatherproof cover, roof on the bed
+scad/weatherproof_gasket.scad      printable TPU gasket, flat on the bed
+scad/weatherproof_enclosure.scad   exploded / assembled preview of the three parts
+scad/weatherproof_params.scad      shared presets, gasket, and lid-fit clearances
+scad/weatherproof_lib.scad         shared base / lid / gasket geometry
 scad/weatherproof_dims.scad        shared box size and mounting-ear spacing
 scad/indoor_enclosure.scad         vented indoor box with wire U-slot
-scad/tpost_clamp_common.scad       shared T-post rear saddle
-scad/tpost_mount.scad              T-post clamp for the power box
-scad/tpost_wyze_v3_mount.scad      T-post shelf for Wyze Cam v3
+scad/tpost_collar_common.scad      shared wrap-around T-post collar
+scad/tpost_mount.scad              T-post collar for the power box
+scad/tpost_lock_pin.scad           T-post collar lock pin
+scad/tpost_wyze_v3_collar.scad     T-post collar for the Wyze Cam v3
+scad/tpost_wyze_v3_shelf.scad      Wyze Cam v3 shelf, flat on the bed
+scad/tpost_wyze_v3_mount.scad      camera collar / shelf / pin preview
 Makefile                           local STL export
 scripts/export-stl.sh              same export without make
+scripts/check_weatherproof_fit.py  lid/base clearance and collision check
 .github/workflows/build-stl.yml    CI renders and optional GitHub Release
 ```

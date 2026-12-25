@@ -36,13 +36,13 @@ jobs:
 
           render() {
             local scad="$1"
-            local part="$2"
-            local stl="$3"
+            local stl="$2"
+            shift 2
             local log="${stl%.stl}.log"
             xvfb-run -a openscad \
               -o "${stl}" \
-              -D "part=\"${part}\"" \
               -D "module_preset=\"${PRESET}\"" \
+              "$@" \
               "${scad}" \
               >"${log}" 2>&1
             cat "${log}"
@@ -57,20 +57,23 @@ jobs:
             fi
           }
 
-          render scad/weatherproof_enclosure.scad base   dist/weatherproof_base.stl
-          render scad/weatherproof_enclosure.scad lid    dist/weatherproof_lid.stl
-          render scad/weatherproof_enclosure.scad gasket dist/weatherproof_gasket.stl
-          render scad/tpost_mount.scad            front  dist/tpost_mount_front.stl
-          render scad/tpost_mount.scad            clamp  dist/tpost_mount_clamp.stl
-          render scad/tpost_wyze_v3_mount.scad    front  dist/tpost_wyze_v3_front.stl
+          render scad/weatherproof_base.scad    dist/weatherproof_base.stl
+          render scad/weatherproof_lid.scad     dist/weatherproof_lid.stl
+          render scad/weatherproof_gasket.scad  dist/weatherproof_gasket.stl
+          render scad/tpost_mount.scad          dist/tpost_mount_collar.stl
+          render scad/tpost_lock_pin.scad       dist/tpost_lock_pin.stl
+          render scad/tpost_wyze_v3_collar.scad dist/tpost_wyze_v3_collar.stl
+          render scad/tpost_wyze_v3_shelf.scad  dist/tpost_wyze_v3_shelf.stl
 
           python3 scripts/check_stl.py \
             dist/weatherproof_base.stl \
             dist/weatherproof_lid.stl \
             dist/weatherproof_gasket.stl \
-            dist/tpost_mount_front.stl \
-            dist/tpost_mount_clamp.stl \
-            dist/tpost_wyze_v3_front.stl
+            dist/tpost_mount_collar.stl \
+            dist/tpost_lock_pin.stl \
+            dist/tpost_wyze_v3_collar.stl \
+            dist/tpost_wyze_v3_shelf.stl
+          python3 scripts/check_weatherproof_fit.py --preset "${PRESET}"
 
       - name: Upload STL artifacts
         uses: actions/upload-artifact@v4
@@ -80,9 +83,10 @@ jobs:
             dist/weatherproof_base.stl
             dist/weatherproof_lid.stl
             dist/weatherproof_gasket.stl
-            dist/tpost_mount_front.stl
-            dist/tpost_mount_clamp.stl
-            dist/tpost_wyze_v3_front.stl
+            dist/tpost_mount_collar.stl
+            dist/tpost_lock_pin.stl
+            dist/tpost_wyze_v3_collar.stl
+            dist/tpost_wyze_v3_shelf.stl
           if-no-files-found: error
 
       - name: Resolve release version
@@ -106,8 +110,9 @@ jobs:
             dist/weatherproof_base.stl
             dist/weatherproof_lid.stl
             dist/weatherproof_gasket.stl
-            dist/tpost_mount_front.stl
-            dist/tpost_mount_clamp.stl
-            dist/tpost_wyze_v3_front.stl
+            dist/tpost_mount_collar.stl
+            dist/tpost_lock_pin.stl
+            dist/tpost_wyze_v3_collar.stl
+            dist/tpost_wyze_v3_shelf.stl
           generate_release_notes: true
           fail_on_unmatched_files: true
