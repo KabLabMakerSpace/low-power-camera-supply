@@ -151,6 +151,10 @@ Assemble:
 
 Mount the 4-way collar above the power-box collar. [`scad/tpost_wyze_v3_quad_mount.scad`](scad/tpost_wyze_v3_quad_mount.scad) shows the assembled collar, four shelves, pin, and preview-only camera envelopes.
 
+## Pole Surround v1 software
+
+[`software/PoleSurroundV1`](software/PoleSurroundV1) is a concept .NET 10 MVC app that captures the four Wyze Cam v3 cameras on the 4-way collar and stitches them into a bird's-eye view of the ground around the pole, plus a 360 surround strip. It runs without cameras in a simulated mode. See its [README](software/PoleSurroundV1/README.md) for run steps and the RTSP options for the Wyze Cam v3.
+
 ## Print settings
 
 - Material: **PETG or ASA** (ASA if the parts sit in direct sun)
@@ -278,4 +282,6 @@ scripts/export-stl.sh              same export without make
 scripts/check_weatherproof_fit.py  lid/base clearance and collision check
 .github/workflows/build-stl.yml    CI renders, commits STLs, optional GitHub Release
 .github/workflows/release-stl.yml  tagged GitHub Release of the rendered STLs
+software/PoleSurroundV1/           v1 concept app that stitches the four pole cameras (.NET 10 MVC)
+.github/workflows/pole-surround-v1.yml  CI build and tests for that app
 ```

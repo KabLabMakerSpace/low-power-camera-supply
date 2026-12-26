@@ -1,0 +1,57 @@
+@model CamerasViewModel
+@{
+    ViewData["Title"] = "Cameras";
+    string F(double v, string fmt = "0.###") => v.ToString(fmt, CultureInfo.InvariantCulture);
+}
+<h1>Cameras</h1>
+<p class="lead">
+    Capture: <strong>@Model.Options.Mode</strong>
+    · @Model.Options.CaptureWidth×@Model.Options.CaptureHeight at @F(Model.Options.CaptureFps) fps
+    · Stud face points to @F(Model.Options.RigHeadingDeg)° (compass)
+</p>
+
+<table class="grid">
+    <thead>
+        <tr>
+            <th>Camera</th><th>Source</th><th>Yaw</th><th>Tilt</th><th>Roll</th><th>HFOV</th><th>Lens</th>
+            <th>Radius</th><th>Height</th><th>State</th><th>FPS</th><th>Last message</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model.Rows)
+        {
+            var e = r.Effective;
+            <tr class="@(r.Configured.Enabled ? "" : "off")">
+                <td><strong>@r.Configured.Name</strong><br /><code>@r.Configured.Id</code></td>
+                <td><code>@r.SourceShown</code></td>
+                <td>@F(e.YawDeg, "0.#")°</td>
+                <td>@F(e.TiltDeg, "0.#")°</td>
+                <td>@F(e.RollDeg, "0.#")°</td>
+                <td>@F(e.HfovDeg, "0.#")°</td>
+                <td>@e.Lens</td>
+                <td>@F(e.MountRadiusM) m</td>
+                <td>@F(e.HeightM, "0.##") m</td>
+                <td>@(r.Configured.Enabled ? r.Status.State : "disabled")</td>
+                <td>@F(r.Status.Fps, "0.0")</td>
+                <td class="err">@r.Status.LastError</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2>Stitching</h2>
+<table class="grid narrow">
+    <tr><th>View</th><th>Covered</th><th>Blended from two cameras</th></tr>
+    @foreach (var mode in new[] { "surround", "topdown" })
+    {
+        <tr>
+            <td>@mode</td>
+            <td>@(Model.Stats.CoveragePercent.TryGetValue(mode, out var c) ? F(c, "0.#") + "%" : "not built yet")</td>
+            <td>@(Model.Stats.OverlapPercent.TryGetValue(mode, out var o) ? F(o, "0.#") + "%" : "")</td>
+        </tr>
+    }
+</table>
+<p class="hint">
+    Last frame stitched in @F(Model.Stats.LastRenderMs, "0.#") ms. Last lookup table built in @F(Model.Stats.LastLutBuildMs, "0.#") ms.
+    Tables are only built once a view has been opened.
+</p>

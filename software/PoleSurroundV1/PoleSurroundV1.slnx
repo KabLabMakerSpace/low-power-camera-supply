@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PoleSurroundV1.Core/PoleSurroundV1.Core.csproj" />
+    <Project Path="src/PoleSurroundV1.Web/PoleSurroundV1.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PoleSurroundV1.Tests/PoleSurroundV1.Tests.csproj" />
+  </Folder>
+</Solution>
