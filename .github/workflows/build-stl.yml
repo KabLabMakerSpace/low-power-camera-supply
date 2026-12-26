@@ -3,7 +3,11 @@ name: Build STL
 on:
   push:
     branches: [main]
-    tags: ["v*"]
+    paths:
+      - "scad/**"
+      - "scripts/**"
+      - "Makefile"
+      - ".github/workflows/build-stl.yml"
   pull_request:
   workflow_dispatch:
     inputs:
@@ -30,70 +34,48 @@ jobs:
       - name: Render default preset STLs
         env:
           PRESET: pd65w_standard
+          OPENSCAD_STRICT: "1"
         run: |
           set -euo pipefail
-          mkdir -p dist
+          ./scripts/export-stl.sh "${PRESET}"
+          make check PRESET="${PRESET}"
 
-          render() {
-            local scad="$1"
-            local stl="$2"
-            shift 2
-            local log="${stl%.stl}.log"
-            xvfb-run -a openscad \
-              -o "${stl}" \
-              -D "module_preset=\"${PRESET}\"" \
-              "$@" \
-              "${scad}" \
-              >"${log}" 2>&1
-            cat "${log}"
-            if grep -Eiq 'WARNING|ERROR:' "${log}"; then
-              echo "OpenSCAD reported warnings or errors for ${stl}"
-              exit 1
-            fi
+          shopt -s nullglob
+          stls=(stl/*.stl)
+          if [[ ${#stls[@]} -eq 0 ]]; then
+            echo "No STL files were rendered"
+            exit 1
+          fi
+
+          for stl in "${stls[@]}"; do
             admesh "${stl}" | tee "${stl%.stl}.admesh"
             if ! grep -Eq 'Total disconnected facets[[:space:]]+:[[:space:]]+0[[:space:]]+0' "${stl%.stl}.admesh"; then
               echo "STL is not a closed manifold: ${stl}"
               exit 1
             fi
-          }
-
-          render scad/weatherproof_base.scad    dist/weatherproof_base.stl
-          render scad/weatherproof_lid.scad     dist/weatherproof_lid.stl
-          render scad/weatherproof_gasket.scad  dist/weatherproof_gasket.stl
-          render scad/tpost_mount.scad          dist/tpost_mount_collar.stl
-          render scad/tpost_lock_pin.scad       dist/tpost_lock_pin.stl
-          render scad/tpost_wyze_v3_collar.scad dist/tpost_wyze_v3_collar.stl
-          render scad/tpost_wyze_v3_shelf.scad  dist/tpost_wyze_v3_shelf.stl
-          render scad/tpost_wyze_v3_quad_collar.scad dist/tpost_wyze_v3_quad_collar.stl
-          render scad/tpost_wyze_v3_quad_pin.scad    dist/tpost_wyze_v3_quad_pin.stl
-
-          python3 scripts/check_stl.py \
-            dist/weatherproof_base.stl \
-            dist/weatherproof_lid.stl \
-            dist/weatherproof_gasket.stl \
-            dist/tpost_mount_collar.stl \
-            dist/tpost_lock_pin.stl \
-            dist/tpost_wyze_v3_collar.stl \
-            dist/tpost_wyze_v3_shelf.stl \
-            dist/tpost_wyze_v3_quad_collar.stl \
-            dist/tpost_wyze_v3_quad_pin.stl
-          python3 scripts/check_weatherproof_fit.py --preset "${PRESET}"
+          done
 
       - name: Upload STL artifacts
         uses: actions/upload-artifact@v4
         with:
           name: stl-pd65w_standard
-          path: |
-            dist/weatherproof_base.stl
-            dist/weatherproof_lid.stl
-            dist/weatherproof_gasket.stl
-            dist/tpost_mount_collar.stl
-            dist/tpost_lock_pin.stl
-            dist/tpost_wyze_v3_collar.stl
-            dist/tpost_wyze_v3_shelf.stl
-            dist/tpost_wyze_v3_quad_collar.stl
-            dist/tpost_wyze_v3_quad_pin.stl
+          path: stl/*.stl
           if-no-files-found: error
+
+      - name: Commit updated STLs
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stl/*.stl
+          if git diff --cached --quiet; then
+            echo "STL files are unchanged"
+            exit 0
+          fi
+          git commit -m "Rebuild STL files from OpenSCAD sources"
+          git pull --rebase origin main
+          git push origin HEAD:main
 
       - name: Resolve release version
         id: rel
@@ -112,15 +94,6 @@ jobs:
         with:
           tag_name: ${{ steps.rel.outputs.version }}
           name: ${{ steps.rel.outputs.version }}
-          files: |
-            dist/weatherproof_base.stl
-            dist/weatherproof_lid.stl
-            dist/weatherproof_gasket.stl
-            dist/tpost_mount_collar.stl
-            dist/tpost_lock_pin.stl
-            dist/tpost_wyze_v3_collar.stl
-            dist/tpost_wyze_v3_shelf.stl
-            dist/tpost_wyze_v3_quad_collar.stl
-            dist/tpost_wyze_v3_quad_pin.stl
+          files: stl/*.stl
           generate_release_notes: true
           fail_on_unmatched_files: true

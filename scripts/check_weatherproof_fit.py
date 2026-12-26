@@ -136,7 +136,7 @@ intersection() {
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--preset", default="pd65w_standard")
-    parser.add_argument("--dist", default=str(ROOT / "dist"))
+    parser.add_argument("--dist", default=str(ROOT / "stl"))
     args = parser.parse_args()
 
     dist = Path(args.dist)
