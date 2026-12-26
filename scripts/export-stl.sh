@@ -34,5 +34,7 @@ render "${ROOT}/scad/tpost_mount.scad"           "${DIST}/tpost_mount_collar.stl
 render "${ROOT}/scad/tpost_lock_pin.scad"        "${DIST}/tpost_lock_pin.stl"
 render "${ROOT}/scad/tpost_wyze_v3_collar.scad"  "${DIST}/tpost_wyze_v3_collar.stl"
 render "${ROOT}/scad/tpost_wyze_v3_shelf.scad"   "${DIST}/tpost_wyze_v3_shelf.stl"
+render "${ROOT}/scad/tpost_wyze_v3_quad_collar.scad" "${DIST}/tpost_wyze_v3_quad_collar.stl"
+render "${ROOT}/scad/tpost_wyze_v3_quad_pin.scad"    "${DIST}/tpost_wyze_v3_quad_pin.stl"
 
 echo "Wrote enclosure and T-post STLs to ${DIST}"
