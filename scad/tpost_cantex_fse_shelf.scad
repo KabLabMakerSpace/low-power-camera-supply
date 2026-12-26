@@ -4,32 +4,13 @@
 // Holds Cantex 5133363 / R5133363 (Home Depot SKU 202043495):
 //   1/2 in. hub, 22.5 cu. in., four rear mounting lugs.
 // Catalog centers: 3.438 in. horizontal (87.325 mm) by 2.625 in. vertical
-// (66.675 mm). The plate bolts to tpost_mount_collar.scad on the same two
-// M4 / #8 holes used by the weatherproof power box.
+// (66.675 mm). The plate bolts to tpost_wyze_v3_collar.scad on the same
+// 1/4"-20 hole, 34 mm lug width, and 22 mm lug height used by
+// tpost_wyze_v3_shelf.scad. The 4-way collar uses that same lug face.
 //
 // Print flat on the bed, Cantex mounting face down, ribs and collar pad up.
 // No supports. PETG or ASA.
 // =============================================================================
-
-/* [Enclosure Match] */
-// Keep these aligned with tpost_mount.scad so the collar holes stay on the
-// weatherproof-box ear spacing (48.2 mm for pd65w_standard).
-module_preset = "pd65w_standard"; // [pd65w_standard, pd65w_dc, sw3518_100w, custom]
-board_len       = 32.0;
-board_wid       = 20.0;
-component_h     = 16.0;
-terminal_space  = 26.0;
-board_thick     = 1.6;
-pcb_clearance   = 0.6;
-standoff_h      = 3.0;
-usbc_entry_mode = "internal_gland";
-usbc_plug_space = 32.0;
-usbc_gland_d    = 15.6;
-wall            = 4.6;
-floor_t         = 3.0;
-corner_r        = 4.0;
-lid_headroom    = 4.0;
-mount_hole_d    = 4.5;
 
 /* [Cantex FSE 5133363] */
 // Nominal catalog inches converted to millimeters.
@@ -48,10 +29,13 @@ plate_margin_y    = 16.0;
 plate_corner_r    = 6.0;
 rib_t             = 4.0;
 rib_h             = 7.0;
-collar_pad_w      = 34.0;          // Matches tpost collar lug_w
-collar_pad_extra  = 18.0;          // Pad length past the two collar holes
 collar_standoff   = 10.0;          // Nut clearance behind the Cantex lugs
-collar_bolt_d     = 4.5;           // M4 / #8, matching the power-box collar
+
+/* [Wyze Collar Link] */
+// Match tpost_wyze_v3_collar.scad and the rear tab on tpost_wyze_v3_shelf.scad.
+collar_pad_w      = 34.0;          // lug_w on the Wyze collar
+collar_pad_h      = 22.0;          // collar_h / shelf tab_h
+collar_bolt_d     = 6.8;           // 1/4"-20 clearance
 
 /* [Lug Hardware] */
 lug_slot_d        = 5.2;           // #10 / M5 clearance, also takes #8 / M4
@@ -65,19 +49,18 @@ hub_notch_r       = 6.0;
 
 $fn = 48;
 
-include <weatherproof_dims.scad>
-
 plate_w = cantex_lug_dx + 2 * plate_margin_x;
 plate_h = cantex_box_h + 2 * plate_margin_y;
-collar_pad_h = mount_hole_span + collar_pad_extra;
 collar_pad_z = plate_t + collar_standoff;
 lug_x = cantex_lug_dx / 2;
 lug_y0 = plate_h / 2 - cantex_lug_dy / 2;
 lug_y1 = plate_h / 2 + cantex_lug_dy / 2;
+collar_hole_y = plate_h / 2;
 
 echo(str("tpost_cantex_fse_shelf plate=", plate_w, "x", plate_h,
          " lug=", cantex_lug_dx, "x", cantex_lug_dy,
-         " collar_span=", mount_hole_span,
+         " collar_bolt=", collar_bolt_d,
+         " pad=", collar_pad_w, "x", collar_pad_h,
          " hub_notch=", hub_notch_w, "x", hub_notch_h));
 
 module rounded_plate_2d(w, h, r) {
@@ -119,7 +102,8 @@ module plate_blank() {
 }
 
 module collar_pad() {
-    translate([-collar_pad_w / 2, (plate_h - collar_pad_h) / 2, plate_t - 0.2])
+    // Same 34 x 22 mm face as the Wyze shelf rear tab, raised for nut access.
+    translate([-collar_pad_w / 2, collar_hole_y - collar_pad_h / 2, plate_t - 0.2])
         cube([collar_pad_w, collar_pad_h, collar_standoff + 0.2]);
 }
 
@@ -165,13 +149,6 @@ module lug_hole_positions() {
             children();
 }
 
-module collar_hole_positions() {
-    hole_y0 = (plate_h - mount_hole_span) / 2;
-    for (y = [hole_y0, hole_y0 + mount_hole_span])
-        translate([0, y])
-            children();
-}
-
 module tpost_cantex_fse_shelf() {
     difference() {
         union() {
@@ -186,10 +163,9 @@ module tpost_cantex_fse_shelf() {
                 linear_extrude(height = plate_t + 2)
                     slot_2d(lug_slot_d, lug_slot_l);
 
-        // Two collar holes through the standoff pad, matching tpost_mount_collar.
-        collar_hole_positions()
-            translate([0, 0, -1])
-                cylinder(d = collar_bolt_d, h = collar_pad_z + 2);
+        // One 1/4"-20 hole through the standoff pad, matching the Wyze collar lug.
+        translate([0, collar_hole_y, -1])
+            cylinder(d = collar_bolt_d, h = collar_pad_z + 2);
     }
 }
 
