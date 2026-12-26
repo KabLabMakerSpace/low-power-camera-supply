@@ -40,9 +40,9 @@ Print the three weatherproof parts from their standalone files:
 
 | File | STL | Print orientation |
 | --- | --- | --- |
-| [`scad/weatherproof_base.scad`](scad/weatherproof_base.scad) | `weatherproof_base.stl` | Floor on the bed |
-| [`scad/weatherproof_lid.scad`](scad/weatherproof_lid.scad) | `weatherproof_lid.stl` | Roof on the bed, drip skirt pointing up |
-| [`scad/weatherproof_gasket.scad`](scad/weatherproof_gasket.scad) | `weatherproof_gasket.stl` | Gasket flat on the bed |
+| [`scad/weatherproof_base.scad`](scad/weatherproof_base.scad) | [`stl/weatherproof_base.stl`](stl/weatherproof_base.stl) | Floor on the bed |
+| [`scad/weatherproof_lid.scad`](scad/weatherproof_lid.scad) | [`stl/weatherproof_lid.stl`](stl/weatherproof_lid.stl) | Roof on the bed, drip skirt pointing up |
+| [`scad/weatherproof_gasket.scad`](scad/weatherproof_gasket.scad) | [`stl/weatherproof_gasket.stl`](stl/weatherproof_gasket.stl) | Gasket flat on the bed |
 
 [`scad/weatherproof_enclosure.scad`](scad/weatherproof_enclosure.scad) is only an exploded / assembled preview. Shared sizes live in [`scad/weatherproof_params.scad`](scad/weatherproof_params.scad) and [`scad/weatherproof_lib.scad`](scad/weatherproof_lib.scad).
 
@@ -77,12 +77,12 @@ The power box and Wyze Cam v3 use a compact wrap-around collar. Each collar is a
 
 | File | Printed parts | Purpose |
 | --- | --- | --- |
-| [`scad/tpost_mount.scad`](scad/tpost_mount.scad) | `tpost_mount_collar.stl` | Holds the weatherproof power box |
-| [`scad/tpost_wyze_v3_collar.scad`](scad/tpost_wyze_v3_collar.scad) | `tpost_wyze_v3_collar.stl` | Collar and 1/4"-20 lug for the camera |
-| [`scad/tpost_wyze_v3_shelf.scad`](scad/tpost_wyze_v3_shelf.scad) | `tpost_wyze_v3_shelf.stl` | Horizontal Wyze shelf that bolts to the camera collar |
-| [`scad/tpost_wyze_v3_quad_collar.scad`](scad/tpost_wyze_v3_quad_collar.scad) | `tpost_wyze_v3_quad_collar.stl` | 4-way collar with a 1/4"-20 lug on each face |
-| [`scad/tpost_wyze_v3_quad_pin.scad`](scad/tpost_wyze_v3_quad_pin.scad) | `tpost_wyze_v3_quad_pin.stl` | Longer lock pin for the 4-way collar |
-| [`scad/tpost_lock_pin.scad`](scad/tpost_lock_pin.scad) | `tpost_lock_pin.stl` | Pin that locks a single-lug collar under a T-post stud |
+| [`scad/tpost_mount.scad`](scad/tpost_mount.scad) | [`stl/tpost_mount_collar.stl`](stl/tpost_mount_collar.stl) | Holds the weatherproof power box |
+| [`scad/tpost_wyze_v3_collar.scad`](scad/tpost_wyze_v3_collar.scad) | [`stl/tpost_wyze_v3_collar.stl`](stl/tpost_wyze_v3_collar.stl) | Collar and 1/4"-20 lug for the camera |
+| [`scad/tpost_wyze_v3_shelf.scad`](scad/tpost_wyze_v3_shelf.scad) | [`stl/tpost_wyze_v3_shelf.stl`](stl/tpost_wyze_v3_shelf.stl) | Horizontal Wyze shelf that bolts to the camera collar |
+| [`scad/tpost_wyze_v3_quad_collar.scad`](scad/tpost_wyze_v3_quad_collar.scad) | [`stl/tpost_wyze_v3_quad_collar.stl`](stl/tpost_wyze_v3_quad_collar.stl) | 4-way collar with a 1/4"-20 lug on each face |
+| [`scad/tpost_wyze_v3_quad_pin.scad`](scad/tpost_wyze_v3_quad_pin.scad) | [`stl/tpost_wyze_v3_quad_pin.stl`](stl/tpost_wyze_v3_quad_pin.stl) | Longer lock pin for the 4-way collar |
+| [`scad/tpost_lock_pin.scad`](scad/tpost_lock_pin.scad) | [`stl/tpost_lock_pin.stl`](stl/tpost_lock_pin.stl) | Pin that locks a single-lug collar under a T-post stud |
 
 [`scad/tpost_wyze_v3_mount.scad`](scad/tpost_wyze_v3_mount.scad) is an assembly preview of the single-camera collar, shelf, and pin. [`scad/tpost_wyze_v3_quad_mount.scad`](scad/tpost_wyze_v3_quad_mount.scad) is the 4-way assembly preview.
 
@@ -160,6 +160,22 @@ Mount the 4-way collar above the power-box collar. [`scad/tpost_wyze_v3_quad_mou
 - Supports: none for the default orientations (weatherproof base floor down, weatherproof lid roof down, gasket flat, T-post collars with the post axis vertical and the flared entry on the bed, Wyze shelf flat on the bed, lock pins flat on the bed)
 - Gasket: TPU, 0.20 mm layers, 100% infill, or skip it and use silicone cord
 
+## Preview and download STLs
+
+The default `pd65w_standard` printable meshes are committed in [`stl/`](stl/). Open any file on GitHub to use the built-in 3D viewer, or download it directly:
+
+- [`stl/weatherproof_base.stl`](stl/weatherproof_base.stl)
+- [`stl/weatherproof_lid.stl`](stl/weatherproof_lid.stl)
+- [`stl/weatherproof_gasket.stl`](stl/weatherproof_gasket.stl)
+- [`stl/tpost_mount_collar.stl`](stl/tpost_mount_collar.stl)
+- [`stl/tpost_lock_pin.stl`](stl/tpost_lock_pin.stl)
+- [`stl/tpost_wyze_v3_collar.stl`](stl/tpost_wyze_v3_collar.stl)
+- [`stl/tpost_wyze_v3_shelf.stl`](stl/tpost_wyze_v3_shelf.stl)
+- [`stl/tpost_wyze_v3_quad_collar.stl`](stl/tpost_wyze_v3_quad_collar.stl)
+- [`stl/tpost_wyze_v3_quad_pin.stl`](stl/tpost_wyze_v3_quad_pin.stl)
+
+GitHub Actions automatically rebuilds these STLs and commits any changed files back to `main` when the OpenSCAD sources or build scripts change. You can preview and download the current parts from the repository without rendering them locally.
+
 ## Export STLs locally
 
 Install OpenSCAD, then from the repo root:
@@ -173,15 +189,15 @@ make check
 
 That writes:
 
-- `dist/weatherproof_base.stl`
-- `dist/weatherproof_lid.stl`
-- `dist/weatherproof_gasket.stl`
-- `dist/tpost_mount_collar.stl`
-- `dist/tpost_lock_pin.stl`
-- `dist/tpost_wyze_v3_collar.stl`
-- `dist/tpost_wyze_v3_shelf.stl`
-- `dist/tpost_wyze_v3_quad_collar.stl`
-- `dist/tpost_wyze_v3_quad_pin.stl`
+- `stl/weatherproof_base.stl`
+- `stl/weatherproof_lid.stl`
+- `stl/weatherproof_gasket.stl`
+- `stl/tpost_mount_collar.stl`
+- `stl/tpost_lock_pin.stl`
+- `stl/tpost_wyze_v3_collar.stl`
+- `stl/tpost_wyze_v3_shelf.stl`
+- `stl/tpost_wyze_v3_quad_collar.stl`
+- `stl/tpost_wyze_v3_quad_pin.stl`
 
 `make check` also confirms the three weatherproof STLs are present, sit on the print bed, and that the assembled lid and gasket do not collide with the base.
 
@@ -197,42 +213,44 @@ make indoor
 One-off OpenSCAD export:
 
 ```bash
-openscad -o dist/weatherproof_base.stl \
+openscad -o stl/weatherproof_base.stl \
   -D 'module_preset="pd65w_standard"' \
   scad/weatherproof_base.scad
 
-openscad -o dist/weatherproof_lid.stl \
+openscad -o stl/weatherproof_lid.stl \
   -D 'module_preset="pd65w_standard"' \
   scad/weatherproof_lid.scad
 
-openscad -o dist/weatherproof_gasket.stl \
+openscad -o stl/weatherproof_gasket.stl \
   -D 'module_preset="pd65w_standard"' \
   scad/weatherproof_gasket.scad
 
-openscad -o dist/tpost_mount_collar.stl \
+openscad -o stl/tpost_mount_collar.stl \
   -D 'module_preset="pd65w_standard"' \
   scad/tpost_mount.scad
 
-openscad -o dist/tpost_wyze_v3_collar.stl \
+openscad -o stl/tpost_wyze_v3_collar.stl \
   scad/tpost_wyze_v3_collar.scad
 
-openscad -o dist/tpost_wyze_v3_shelf.stl \
+openscad -o stl/tpost_wyze_v3_shelf.stl \
   scad/tpost_wyze_v3_shelf.scad
 
-openscad -o dist/tpost_wyze_v3_quad_collar.stl \
+openscad -o stl/tpost_wyze_v3_quad_collar.stl \
   scad/tpost_wyze_v3_quad_collar.scad
 
-openscad -o dist/tpost_wyze_v3_quad_pin.stl \
+openscad -o stl/tpost_wyze_v3_quad_pin.stl \
   scad/tpost_wyze_v3_quad_pin.scad
 ```
 
 On a headless machine, prefix OpenSCAD with `xvfb-run -a`.
 
-## Download STLs from GitHub
+## GitHub Actions
 
-Pushes and pull requests run [`.github/workflows/build-stl.yml`](.github/workflows/build-stl.yml), which renders the default `pd65w_standard` weatherproof base, lid, and gasket from their standalone SCAD files, plus the T-post mounts, then stores them as workflow artifacts.
+Pull requests run [`.github/workflows/build-stl.yml`](.github/workflows/build-stl.yml), which renders the default `pd65w_standard` weatherproof base, lid, and gasket from their standalone SCAD files, plus the T-post mounts, checks that the meshes are valid, and stores them as workflow artifacts.
 
-Tagged releases (`v*`) and a manual **workflow_dispatch** run with `release_version` (for example `v1.0.0`) publish those STLs on the GitHub Release for that version. Download them from the repository Releases page if you do not want to run OpenSCAD yourself.
+Pushes to `main` that touch the OpenSCAD sources, `Makefile`, export scripts, or the workflow itself, and a manual **workflow_dispatch** run, rebuild the same STLs and commit any changed files under `stl/` back to `main`. The workflow skips the commit when the meshes are already up to date.
+
+Tagged releases (`v*`) run [`.github/workflows/release-stl.yml`](.github/workflows/release-stl.yml). A manual **workflow_dispatch** of the build workflow with `release_version` (for example `v1.0.0`) also publishes those STLs on the GitHub Release for that version.
 
 ## Project layout
 
@@ -254,8 +272,10 @@ scad/tpost_wyze_v3_mount.scad      camera collar / shelf / pin preview
 scad/tpost_wyze_v3_quad_collar.scad  4-way Wyze Cam v3 T-post collar
 scad/tpost_wyze_v3_quad_pin.scad     longer lock pin for the 4-way collar
 scad/tpost_wyze_v3_quad_mount.scad   4-way collar / shelves / pin preview
-Makefile                           local STL export
+stl/                               committed printable STLs for GitHub preview
+Makefile                           local STL export into stl/
 scripts/export-stl.sh              same export without make
 scripts/check_weatherproof_fit.py  lid/base clearance and collision check
-.github/workflows/build-stl.yml    CI renders and optional GitHub Release
+.github/workflows/build-stl.yml    CI renders, commits STLs, optional GitHub Release
+.github/workflows/release-stl.yml  tagged GitHub Release of the rendered STLs
 ```

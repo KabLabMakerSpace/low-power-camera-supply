@@ -2,12 +2,14 @@
 # Render weatherproof enclosure and T-post mount STLs.
 # Usage: scripts/export-stl.sh [preset]
 #   preset defaults to pd65w_standard
+# Writes committed, GitHub-viewable meshes to stl/ unless DIST is set.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PRESET="${1:-pd65w_standard}"
-DIST="${ROOT}/dist"
+DIST="${DIST:-${ROOT}/stl}"
 OPENSCAD="${OPENSCAD:-openscad}"
+OPENSCAD_STRICT="${OPENSCAD_STRICT:-0}"
 
 mkdir -p "${DIST}"
 
@@ -24,7 +26,20 @@ render() {
   local out="$2"
   shift 2
   echo "Rendering ${out} (preset=${PRESET})"
-  run_openscad -o "${out}" -D "module_preset=\"${PRESET}\"" "$@" "${scad}"
+  if [[ "${OPENSCAD_STRICT}" == "1" ]]; then
+    local log
+    log="$(mktemp)"
+    run_openscad -o "${out}" -D "module_preset=\"${PRESET}\"" "$@" "${scad}" >"${log}" 2>&1
+    cat "${log}"
+    if grep -Eiq 'WARNING|ERROR:' "${log}"; then
+      echo "OpenSCAD reported warnings or errors for ${out}"
+      rm -f "${log}"
+      exit 1
+    fi
+    rm -f "${log}"
+  else
+    run_openscad -o "${out}" -D "module_preset=\"${PRESET}\"" "$@" "${scad}"
+  fi
 }
 
 render "${ROOT}/scad/weatherproof_base.scad"     "${DIST}/weatherproof_base.stl"

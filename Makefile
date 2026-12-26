@@ -1,9 +1,10 @@
 # Export printable STLs from the OpenSCAD sources.
 # Default preset matches Paul's PD65W boards (no DC barrel jack).
+# Committed, GitHub-viewable meshes live in stl/.
 
 PRESET     ?= pd65w_standard
 OPENSCAD   ?= openscad
-DIST       ?= dist
+DIST       ?= stl
 SCAD_WP_BASE   := scad/weatherproof_base.scad
 SCAD_WP_LID    := scad/weatherproof_lid.scad
 SCAD_WP_GASKET := scad/weatherproof_gasket.scad
@@ -36,11 +37,9 @@ IN_STLS := $(DIST)/indoor_base.stl \
 
 ALL_STLS := $(WP_STLS) $(TP_STLS)
 
-.PHONY: all stl weatherproof tpost indoor clean check
+.PHONY: all weatherproof tpost indoor clean check
 
-all: stl
-
-stl: weatherproof tpost
+all: weatherproof tpost
 
 weatherproof: $(WP_STLS)
 
@@ -84,9 +83,10 @@ $(DIST)/indoor_base.stl: $(SCAD_IN) | $(DIST)
 $(DIST)/indoor_lid.stl: $(SCAD_IN) | $(DIST)
 	$(OPENSCAD_RUN) -o $@ -D 'part="lid"' -D 'module_preset="$(PRESET)"' $<
 
-check: stl
+check: all
 	@python3 scripts/check_stl.py $(ALL_STLS)
-	@python3 scripts/check_weatherproof_fit.py --preset $(PRESET)
+	@python3 scripts/check_weatherproof_fit.py --preset $(PRESET) --dist $(DIST)
 
 clean:
-	rm -rf $(DIST)
+	rm -rf dist
+	rm -f $(ALL_STLS) $(IN_STLS)
