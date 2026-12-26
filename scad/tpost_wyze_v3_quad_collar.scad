@@ -8,12 +8,13 @@
 // USB pigtails stay clear of each other.
 //
 // The open center keeps the T-post cutout and adds a round bore for 1/2" EMT
-// (17.93 mm OD). The collar body is taller than the 22 mm lugs so two side
-// 1/4"-20 clamp screws stay reachable after the shelves are bolted on.
+// (17.93 mm OD). The collar is the same 22 mm height as the single-camera
+// collar. Two diagonal 1/4"-20 clamp screws sit on bosses between the side
+// and back lugs so they stay reachable after the shelves are bolted on.
 //
 // Print collar axis vertical, flared entry on the bed. No supports.
 // Pair with four shelves, the longer quad lock pin, and four 1/4"-20 bolts.
-// On EMT, also fit two 1/4"-20 clamp screws in the upper side holes.
+// On EMT, also fit two 1/4"-20 clamp screws in the diagonal boss holes.
 // =============================================================================
 
 /* [T-Post Clearance] */
@@ -44,23 +45,33 @@ wyze_emt_fit    = true;
 emt_od          = 17.93;  // UL 797 / ANSI C80.3 1/2" trade-size EMT OD
 emt_clearance   = 0.70;   // Radial slip clearance around the conduit
 emt_bore_d      = emt_od + 2 * emt_clearance;
-collar_h        = 36.0;   // Taller body so EMT clamp screws sit above the lugs
 
-lug_h       = 22.0;  // Keep the 34 x 22 mm shelf / Cantex pad
+lug_h       = collar_h;  // Same 22 mm height as tpost_wyze_v3_collar
 quad_lug_t  = lug_t + camera_standoff;
 side_lug_y  = (collar_y0 + collar_y1) / 2;
 front_lug_y = collar_y1 - 2.0;
 back_lug_y  = collar_y0 - quad_lug_t + 2.0;
 pin_slot_y  = tpost_face_t + stud_clear_d / 2 - pin_slot_w / 2;
 quad_span_x = collar_span_x + 2 * quad_lug_t;
-emt_screw_z = collar_h - 7.0;  // Above the 22 mm lugs, below the top rim
+emt_screw_z = collar_h / 2;
+emt_boss_t  = 8.0;
+emt_boss_w  = 10.0;
+emt_boss_gap = 1.6;  // Clearance behind each side lug
+emt_boss_y1 = side_lug_y - lug_w / 2 - emt_boss_gap;
+emt_boss_y0 = emt_boss_y1 - emt_boss_w;
+emt_boss_cy = (emt_boss_y0 + emt_boss_y1) / 2;
+emt_boss_cx = collar_x1 + emt_boss_t;
+emt_clamp_angle = atan2(emt_boss_cy - emt_cy, emt_boss_cx - emt_cx);
+emt_clamp_len = sqrt(pow(emt_boss_cx - emt_cx, 2) + pow(emt_boss_cy - emt_cy, 2)) + 2.0;
 
 echo(str("tpost_wyze_v3_quad_collar tpost_clearance=", tpost_clearance,
          " collar=", collar_span_x, "x", collar_span_y,
+         " collar_h=", collar_h,
          " quad_lug_t=", quad_lug_t,
          " pin_extra=", 2 * quad_lug_t,
          " emt_bore=", emt_bore_d,
-         " screw_z=", emt_screw_z));
+         " clamp_angle=", emt_clamp_angle,
+         " boss_y=", emt_boss_y0, ":", emt_boss_y1));
 
 module quad_front_lug() {
     translate([-lug_w / 2, front_lug_y, 0])
@@ -103,6 +114,14 @@ module quad_side_lug(dir = 1) {
     }
 }
 
+module quad_emt_clamp_boss(dir = 1) {
+    // Flat pad between a side lug and the back corner so a diagonal EMT
+    // clamp screw can seat a nut without covering a shelf lug.
+    x0 = (dir > 0) ? collar_x1 - 1.0 : collar_x0 + 1.0 - emt_boss_t;
+    translate([x0, emt_boss_y0, 0])
+        cube([emt_boss_t + 1.0, emt_boss_w, collar_h]);
+}
+
 module corner_zip_slot(x, y, along_x = true) {
     // Horizontal zip-tie tunnel beside a corner cable groove. Prints as a
     // short bridge with the collar axis vertical.
@@ -122,6 +141,8 @@ module tpost_wyze_v3_quad_collar() {
             quad_back_lug();
             quad_side_lug(1);
             quad_side_lug(-1);
+            quad_emt_clamp_boss(1);
+            quad_emt_clamp_boss(-1);
         }
 
         // 1/4"-20 holes through each lug, matching the shelf rear tab.
@@ -138,8 +159,10 @@ module tpost_wyze_v3_quad_collar() {
             rotate([0, -90, 0])
                 cylinder(d = camera_bolt_d, h = quad_lug_t + 2.0);
 
-        // 1/2" EMT bore plus side clamp screws above the shelf lugs.
-        wyze_emt_cuts(collar_x1, emt_screw_z);
+        // 1/2" EMT bore plus diagonal clamp screws through the rear side bosses.
+        wyze_emt_bore_cuts();
+        emt_diag_setscrew_cut(emt_clamp_angle, emt_screw_z, emt_clamp_len);
+        emt_diag_setscrew_cut(180 - emt_clamp_angle, emt_screw_z, emt_clamp_len);
 
         // Carry the lock-pin slot through the side lugs so the pin can still
         // be pushed in from either side after the shelves are bolted on.

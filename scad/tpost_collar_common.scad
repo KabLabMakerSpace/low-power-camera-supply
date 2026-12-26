@@ -4,8 +4,8 @@
 // interior cutout, stud channel, and a lock-pin slot that holds the collar
 // under a T-post nub.
 // Include AFTER the parent file assigns T-post dimensions and tpost_clearance.
-// Wyze camera collars reassign wyze_emt_fit, emt_od, emt_clearance, and
-// collar_h AFTER the include so the same ring can slide over 1/2" EMT.
+// Wyze camera collars reassign wyze_emt_fit, emt_od, and emt_clearance
+// AFTER the include so the same ring can slide over 1/2" EMT.
 // =============================================================================
 
 collar_wall     = 7.0;   // Plastic around the T-post cutout
@@ -185,11 +185,24 @@ module emt_setscrew_cuts(outer_x, z) {
     emt_teardrop_hole_x(-1, outer_x, z, hole_len);
 }
 
-module wyze_emt_cuts(outer_x, screw_z) {
+module wyze_emt_bore_cuts() {
     if (wyze_emt_fit) {
         translate([0, 0, -0.1])
             emt_bore_cutout(collar_h + 0.2, 0);
         emt_lead_in();
-        emt_setscrew_cuts(outer_x, screw_z);
     }
+}
+
+module wyze_emt_cuts(outer_x, screw_z) {
+    wyze_emt_bore_cuts();
+    if (wyze_emt_fit)
+        emt_setscrew_cuts(outer_x, screw_z);
+}
+
+// Diagonal 1/4"-20 hole aimed at the EMT center. angle is degrees from +X.
+module emt_diag_setscrew_cut(angle, z, length) {
+    translate([emt_cx, emt_cy, z])
+        rotate([0, 0, angle])
+            rotate([0, 90, 0])
+                cylinder(d = emt_screw_d, h = length);
 }

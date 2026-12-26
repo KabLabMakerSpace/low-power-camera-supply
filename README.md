@@ -110,14 +110,15 @@ Both camera collar files expose:
 
 The 34 × 22 mm lug face and 1/4"-20 hole are unchanged, so `tpost_wyze_v3_shelf` and `tpost_cantex_fse_shelf` still bolt on.
 
-Smooth EMT has no studs, so the printed lock pin cannot stop the collar from sliding or spinning. Each camera collar has two opposing 6.8 mm side holes for **1/4"-20 clamp screws**:
+Both camera collars are **22 mm** tall. Smooth EMT has no studs, so the printed lock pin cannot stop the collar from sliding or spinning. Each camera collar has two 6.8 mm holes for **1/4"-20 clamp screws**:
 
-- Single-camera collar: holes on the left and right walls at mid-height
-- 4-way collar: the ring is 36 mm tall and the lugs stay 22 mm, so the clamp holes sit above the shelves and stay reachable after the cameras are bolted on
+- Single-camera collar: opposing holes on the left and right walls at mid-height
+- 4-way collar: diagonal holes through small bosses between the side and back lugs, so the screws stay reachable after the four shelves are bolted on
 
 EMT hardware:
 
-- 2× **1/4"-20 × 1-1/4 inch** bolts, each with a nut and washer
+- Single-camera collar: 2× **1/4"-20 × 1-1/4 inch** bolts, each with a nut and washer
+- 4-way collar: 2× **1/4"-20 × 1-3/4 inch** bolts, each with a nut and washer, through the diagonal boss holes
 - Tighten both screws until they bite the conduit. The lock pin is not used on EMT
 - Optional: a drop of thread locker on the clamp screws if the mast vibrates
 
@@ -187,14 +188,14 @@ Print:
 | [`scad/tpost_wyze_v3_shelf.scad`](scad/tpost_wyze_v3_shelf.scad) | 4 | Shelf flat on the bed, pocket facing up |
 | [`scad/tpost_wyze_v3_quad_pin.scad`](scad/tpost_wyze_v3_quad_pin.scad) | 1 | Pin flat on the bed |
 
-The 4-way collar reuses the same T-cutout, stud channel, lead-in flare, `tpost_clearance = 4.0`, and 1/2" EMT bore as the single-camera collar, so it still slides over a mushroomed post top or EMT. Four lugs sit 90° apart and stay 22 mm tall. The collar body is 36 mm tall so the EMT clamp screws sit above those lugs. `camera_standoff = 8.0` makes each lug 18 mm deep so the camera bodies, magnetic-base tilt travel, and rear USB pigtails stay clear of the neighboring cameras and leave each lens field of view open.
+The 4-way collar reuses the same 22 mm height, T-cutout, stud channel, lead-in flare, `tpost_clearance = 4.0`, and 1/2" EMT bore as the single-camera collar, so it still slides over a mushroomed post top or EMT. Four lugs sit 90° apart. `camera_standoff = 8.0` makes each lug 18 mm deep so the camera bodies, magnetic-base tilt travel, and rear USB pigtails stay clear of the neighboring cameras and leave each lens field of view open. On EMT, lock the collar with the two diagonal clamp screws in the bosses between the side and back lugs.
 
 Hardware:
 
 - 4× 1/4"-20 bolts, **1-1/4 inch** long, with nuts or the camera hardware
 - Optional 40 mm steel discs or the Wyze magnetic bases
 - 4× zip ties for the USB drops
-- On EMT: 2× 1/4"-20 × 1-1/4 inch clamp screws with nuts and washers
+- On EMT: 2× 1/4"-20 × 1-3/4 inch clamp screws with nuts and washers
 
 Keep `camera_standoff` the same in the quad collar and the quad pin. The longer pin spans the two side lugs. The single-camera `tpost_lock_pin.stl` is too short for this collar.
 
@@ -202,7 +203,7 @@ Assemble:
 
 1. Print four shelves and bolt each rear tab to one collar lug with a 1/4"-20 bolt.
 2. Slide the collar down the T-post or 1/2" EMT to the camera height.
-3. On a T-post, push the quad lock pin through the collar slot under a stud. On EMT, tighten the two upper side clamp screws against the conduit.
+3. On a T-post, push the quad lock pin through the collar slot under a stud. On EMT, tighten the two diagonal boss clamp screws against the conduit.
 4. Set each camera on a shelf pocket, lens pointing outward, and aim the tilt.
 5. Route each USB pigtail through the shelf side slot, down the nearest collar corner groove, and zip-tie it at the corner slot. Continue the four cables down the post to the power box and leave a drip loop at the box.
 
