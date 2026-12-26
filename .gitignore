@@ -1,8 +1,10 @@
 dist/
 *.stl
+!stl/*.stl
 *.csg
 *.echo
 *.log
+*.admesh
 .DS_Store
 scad/_fit_check_*.scad
 scad/_fit_check_*.stl
