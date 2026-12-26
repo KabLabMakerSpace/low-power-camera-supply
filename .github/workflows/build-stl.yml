@@ -64,6 +64,8 @@ jobs:
           render scad/tpost_lock_pin.scad       dist/tpost_lock_pin.stl
           render scad/tpost_wyze_v3_collar.scad dist/tpost_wyze_v3_collar.stl
           render scad/tpost_wyze_v3_shelf.scad  dist/tpost_wyze_v3_shelf.stl
+          render scad/tpost_wyze_v3_quad_collar.scad dist/tpost_wyze_v3_quad_collar.stl
+          render scad/tpost_wyze_v3_quad_pin.scad    dist/tpost_wyze_v3_quad_pin.stl
 
           python3 scripts/check_stl.py \
             dist/weatherproof_base.stl \
@@ -72,7 +74,9 @@ jobs:
             dist/tpost_mount_collar.stl \
             dist/tpost_lock_pin.stl \
             dist/tpost_wyze_v3_collar.stl \
-            dist/tpost_wyze_v3_shelf.stl
+            dist/tpost_wyze_v3_shelf.stl \
+            dist/tpost_wyze_v3_quad_collar.stl \
+            dist/tpost_wyze_v3_quad_pin.stl
           python3 scripts/check_weatherproof_fit.py --preset "${PRESET}"
 
       - name: Upload STL artifacts
@@ -87,6 +91,8 @@ jobs:
             dist/tpost_lock_pin.stl
             dist/tpost_wyze_v3_collar.stl
             dist/tpost_wyze_v3_shelf.stl
+            dist/tpost_wyze_v3_quad_collar.stl
+            dist/tpost_wyze_v3_quad_pin.stl
           if-no-files-found: error
 
       - name: Resolve release version
@@ -114,5 +120,7 @@ jobs:
             dist/tpost_lock_pin.stl
             dist/tpost_wyze_v3_collar.stl
             dist/tpost_wyze_v3_shelf.stl
+            dist/tpost_wyze_v3_quad_collar.stl
+            dist/tpost_wyze_v3_quad_pin.stl
           generate_release_notes: true
           fail_on_unmatched_files: true
