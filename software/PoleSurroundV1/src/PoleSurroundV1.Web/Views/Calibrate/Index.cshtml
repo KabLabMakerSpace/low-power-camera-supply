@@ -1,0 +1,57 @@
+@model CalibrateViewModel
+@{
+    ViewData["Title"] = "Calibrate";
+    string F(double v) => v.ToString("0.####", CultureInfo.InvariantCulture);
+}
+<div class="toolbar">
+    <div class="tabs">
+        <a class="@(Model.Mode == "surround" ? "on" : "")" asp-action="Index" asp-route-mode="surround">360 surround</a>
+        <a class="@(Model.Mode == "topdown" ? "on" : "")" asp-action="Index" asp-route-mode="topdown">Top-down</a>
+    </div>
+    <div class="meta">
+        <form method="post" asp-action="Save" asp-route-mode="@Model.Mode" class="inline">
+            <button type="submit" class="@(Model.HasUnsavedChanges ? "primary" : "")">Save calibration</button>
+        </form>
+        <form method="post" asp-action="Reset" asp-route-mode="@Model.Mode" class="inline">
+            <button type="submit">Back to appsettings</button>
+        </form>
+    </div>
+</div>
+
+@if (Model.Message is not null)
+{
+    <p class="note ok">@Model.Message</p>
+}
+@if (Model.Error is not null)
+{
+    <p class="note bad">@Model.Error</p>
+}
+
+<div class="stitched @Model.Mode" style="@(Model.Mode == "topdown" ? "aspect-ratio:1;max-width:520px" : "")">
+    <img src="/stream/stitched/@Model.Mode" alt="Stitched view" />
+</div>
+
+<p class="hint">
+    Line up straight edges across the seams: yaw moves a camera's picture left/right, tilt moves it up/down,
+    roll levels the horizon, HFOV stretches it. In the top-down view, ground lines should run straight
+    through the blend zones. Saved values go to <code>@Model.CalibrationPath</code>.
+</p>
+
+<div class="calib">
+    @foreach (var (cam, form) in Model.Cameras)
+    {
+        <form method="post" asp-action="Apply" asp-route-mode="@Model.Mode" class="card">
+            <h3>@cam.Name <code>@cam.Id</code></h3>
+            <input type="hidden" name="Id" value="@form.Id" />
+            <label>Yaw ° <input type="number" step="0.1" name="YawDeg" value="@F(form.YawDeg)" /></label>
+            <label>Tilt ° <input type="number" step="0.1" name="TiltDeg" value="@F(form.TiltDeg)" /></label>
+            <label>Roll ° <input type="number" step="0.1" name="RollDeg" value="@F(form.RollDeg)" /></label>
+            <label>HFOV ° <input type="number" step="0.1" name="HfovDeg" value="@F(form.HfovDeg)" /></label>
+            <label>K1 <input type="number" step="0.001" name="K1" value="@F(form.K1)" /></label>
+            <label>K2 <input type="number" step="0.001" name="K2" value="@F(form.K2)" /></label>
+            <label>Radius m <input type="number" step="0.001" name="MountRadiusM" value="@F(form.MountRadiusM)" /></label>
+            <label>Height m <input type="number" step="0.01" name="HeightM" value="@F(form.HeightM)" /></label>
+            <button type="submit">Apply</button>
+        </form>
+    }
+</div>

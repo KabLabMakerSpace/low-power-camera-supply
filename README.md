@@ -117,6 +117,10 @@ The shelf has no visor or hood. Keep the lens open so the wide field of view is 
 
 Mount the camera above the power box, shelf level, lens pointing at the area you want to watch.
 
+## Pole Surround v1 software
+
+[`software/PoleSurroundV1`](software/PoleSurroundV1) is a concept .NET 10 MVC app that captures the four Wyze Cam v3 cameras on the 4-way collar and stitches them into a 360 surround strip or a top-down view around the pole. It runs without cameras in a simulated mode. See its [README](software/PoleSurroundV1/README.md) for run steps and the RTSP options for the Wyze Cam v3.
+
 ## Print settings
 
 - Material: **PETG or ASA** (ASA if the parts sit in direct sun)
@@ -213,4 +217,6 @@ Makefile                           local STL export
 scripts/export-stl.sh              same export without make
 scripts/check_weatherproof_fit.py  lid/base clearance and collision check
 .github/workflows/build-stl.yml    CI renders and optional GitHub Release
+software/PoleSurroundV1/           v1 concept app that stitches the four pole cameras (.NET 10 MVC)
+.github/workflows/pole-surround-v1.yml  CI build and tests for that app
 ```

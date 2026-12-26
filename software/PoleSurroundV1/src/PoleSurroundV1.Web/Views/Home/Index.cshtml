@@ -1,0 +1,38 @@
+@model LiveViewModel
+@{
+    ViewData["Title"] = "Live";
+}
+<div class="toolbar">
+    <div class="tabs">
+        <a class="@(Model.Mode == "surround" ? "on" : "")" asp-action="Index" asp-route-mode="surround">360 surround</a>
+        <a class="@(Model.Mode == "topdown" ? "on" : "")" asp-action="Index" asp-route-mode="topdown">Top-down</a>
+    </div>
+    <div class="meta">
+        Source: <strong>@Model.CaptureMode</strong>
+        · Stream URL: <code>/stream/stitched/@Model.Mode</code>
+    </div>
+</div>
+
+<partial name="_StitchedView" model="(Model.Mode, Model.AspectRatio, Model.Labels)" />
+
+<h2>Cameras</h2>
+<div class="tiles">
+    @foreach (var cam in Model.Cameras)
+    {
+        <figure class="tile @(cam.Enabled ? "" : "off")" data-camera="@cam.Id">
+            @if (cam.Enabled)
+            {
+                <img class="snap" data-src="/snapshot/camera/@(cam.Id).jpg" alt="@cam.Name camera" />
+            }
+            else
+            {
+                <div class="disabled">disabled</div>
+            }
+            <figcaption>
+                <strong>@cam.Name</strong>
+                <span>yaw @cam.YawDeg.ToString("0.#", CultureInfo.InvariantCulture)°</span>
+                <span class="status" data-status="@cam.Id">…</span>
+            </figcaption>
+        </figure>
+    }
+</div>
