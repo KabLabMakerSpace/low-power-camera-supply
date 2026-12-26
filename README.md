@@ -280,9 +280,20 @@ openscad -o stl/tpost_cantex_fse_shelf.stl \
 
 On a headless machine, prefix OpenSCAD with `xvfb-run -a`.
 
+## Bird's-eye view stitcher (.NET 10 MVC)
+
+[`src/PoleView.Web`](src/PoleView.Web) is an ASP.NET Core 10 MVC application built for the 4-way T-post camera mount. It ingests 4 video streams (RTSP/HLS/files via FFmpeg, HTTP MJPEG, HTTP snapshots, or a built-in 3D perspective simulator) and stitches them in real time into a single orthographic bird's-eye view video feed (`/stream/birdseye.mjpg`) centered on the pole.
+
+```bash
+dotnet run --project src/PoleView.Web
+dotnet test src/PoleView.sln
+```
+
+See [`src/README.md`](src/README.md) for stream configuration, calibration, and API endpoints.
+
 ## GitHub Actions
 
-Pull requests run [`.github/workflows/build-stl.yml`](.github/workflows/build-stl.yml), which renders the default `pd65w_standard` weatherproof base, lid, and gasket from their standalone SCAD files, plus the T-post mounts, checks that the meshes are valid, and stores them as workflow artifacts.
+Pull requests run [`.github/workflows/build-stl.yml`](.github/workflows/build-stl.yml), which renders the default `pd65w_standard` weatherproof base, lid, and gasket from their standalone SCAD files, plus the T-post mounts, checks that the meshes are valid, and stores them as workflow artifacts. Changes under `src/` also run [`.github/workflows/build-dotnet.yml`](.github/workflows/build-dotnet.yml) to build and test the `.NET 10` solution.
 
 Pushes to `main` that touch the OpenSCAD sources, `Makefile`, export scripts, or the workflow itself, and a manual **workflow_dispatch** run, rebuild the same STLs and commit any changed files under `stl/` back to `main`. The workflow skips the commit when the meshes are already up to date.
 
@@ -310,9 +321,13 @@ scad/tpost_wyze_v3_quad_pin.scad     longer lock pin for the 4-way collar
 scad/tpost_wyze_v3_quad_mount.scad   4-way collar / shelves / pin preview
 scad/tpost_cantex_fse_shelf.scad    Cantex FSE box shelf-link for the Wyze camera collar
 stl/                               committed printable STLs for GitHub preview
+src/PoleView.sln                   .NET 10 solution for the 4-camera bird's-eye stitcher
+src/PoleView.Web/                  ASP.NET Core 10 MVC dashboard, calibration UI, and MJPEG stitcher
+src/PoleView.Tests/                xUnit geometry, stitching, and MVC integration tests
 Makefile                           local STL export into stl/
 scripts/export-stl.sh              same export without make
 scripts/check_weatherproof_fit.py  lid/base clearance and collision check
 .github/workflows/build-stl.yml    CI renders, commits STLs, optional GitHub Release
+.github/workflows/build-dotnet.yml CI builds and tests the .NET 10 PoleView solution
 .github/workflows/release-stl.yml  tagged GitHub Release of the rendered STLs
 ```

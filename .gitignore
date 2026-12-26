@@ -1,4 +1,4 @@
-dist/
+/dist/
 *.stl
 !stl/*.stl
 *.csg
@@ -8,3 +8,12 @@ dist/
 .DS_Store
 scad/_fit_check_*.scad
 scad/_fit_check_*.stl
+
+# .NET build artifacts and local user settings
+bin/
+obj/
+*.user
+*.suo
+.vs/
+src/PoleView.Web/App_Data/
+
