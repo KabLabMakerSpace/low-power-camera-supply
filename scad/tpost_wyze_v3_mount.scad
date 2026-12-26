@@ -2,9 +2,10 @@
 // Wyze Cam v3 T-post mount assembly preview
 // =============================================================================
 // Print the collar and shelf from their standalone files:
-//   tpost_wyze_v3_collar.scad  collar axis vertical
+//   tpost_wyze_v3_collar.scad  collar axis vertical; fits a T-post or 1/2" EMT
 //   tpost_wyze_v3_shelf.scad   shelf flat on the bed
-//   tpost_lock_pin.scad        optional locking pin
+//   tpost_lock_pin.scad        locking pin for a T-post; use the collar clamp
+//                              screws instead when the support is 1/2" EMT
 // =============================================================================
 
 tpost_clearance = 4.0;
