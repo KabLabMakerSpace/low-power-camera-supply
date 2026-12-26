@@ -78,7 +78,7 @@ A local video file also works as a `Source` (for example `C:\clips\front.mp4`). 
 
 ## How the cameras are placed
 
-Positions come from the 4-way collar in [`scad/tpost_wyze_v3_quad_collar.scad`](../../scad/tpost_wyze_v3_quad_collar.scad) and the shelf in [`scad/tpost_wyze_v3_shelf.scad`](../../scad/tpost_wyze_v3_shelf.scad). (At the time of this build the 4-way collar is on its own branch, in pull request #3.)
+Positions come from the 4-way collar in [`scad/tpost_wyze_v3_quad_collar.scad`](../../scad/tpost_wyze_v3_quad_collar.scad) and the shelf in [`scad/tpost_wyze_v3_shelf.scad`](../../scad/tpost_wyze_v3_shelf.scad).
 
 The app uses the same axes as the OpenSCAD files:
 

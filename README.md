@@ -1,6 +1,6 @@
 # Low-power camera supply enclosure
 
-Weatherproof 3D-printed OpenSCAD enclosure for a small USB-C fast-charge buck module. The module takes USB-C power in and feeds a low-voltage DC camera line through screw terminals. Matching T-post collars hold the power box and a Wyze Cam v3 on a standard US studded fence post.
+Weatherproof 3D-printed OpenSCAD enclosure for a small USB-C fast-charge buck module. The module takes USB-C power in and feeds a low-voltage DC camera line through screw terminals. Matching T-post collars hold the power box and one or four Wyze Cam v3 cameras on a standard US studded fence post.
 
 The default build is the **PD65W step-down module without a DC barrel jack** (`pd65w_standard`, 32 × 20 mm). That is the 10-pack from AliExpress order 8216757311009078. Other presets and custom caliper measurements stay available.
 
@@ -73,16 +73,18 @@ Tighten each gland onto the cable jacket. Leave a drip loop on both cables so wa
 
 ## T-post mounts
 
-The power box and Wyze Cam v3 now use a compact wrap-around collar instead of a two-piece bolted saddle. Each collar is a rounded ring with a T-shaped interior cutout that slides over a standard US studded T-post, plus a flat front lug for the mounting bolts. Shared collar geometry lives in [`scad/tpost_collar_common.scad`](scad/tpost_collar_common.scad).
+The power box and Wyze Cam v3 use a compact wrap-around collar. Each collar is a rounded ring with a T-shaped interior cutout that slides over a standard US studded T-post, plus a flat lug for the mounting bolts. Shared collar geometry lives in [`scad/tpost_collar_common.scad`](scad/tpost_collar_common.scad). The same collar family also has a 4-way Wyze Cam v3 mount that points cameras at 0°, 90°, 180°, and 270°.
 
 | File | Printed parts | Purpose |
 | --- | --- | --- |
 | [`scad/tpost_mount.scad`](scad/tpost_mount.scad) | `tpost_mount_collar.stl` | Holds the weatherproof power box |
 | [`scad/tpost_wyze_v3_collar.scad`](scad/tpost_wyze_v3_collar.scad) | `tpost_wyze_v3_collar.stl` | Collar and 1/4"-20 lug for the camera |
 | [`scad/tpost_wyze_v3_shelf.scad`](scad/tpost_wyze_v3_shelf.scad) | `tpost_wyze_v3_shelf.stl` | Horizontal Wyze shelf that bolts to the camera collar |
-| [`scad/tpost_lock_pin.scad`](scad/tpost_lock_pin.scad) | `tpost_lock_pin.stl` | Pin that locks a collar under a T-post stud |
+| [`scad/tpost_wyze_v3_quad_collar.scad`](scad/tpost_wyze_v3_quad_collar.scad) | `tpost_wyze_v3_quad_collar.stl` | 4-way collar with a 1/4"-20 lug on each face |
+| [`scad/tpost_wyze_v3_quad_pin.scad`](scad/tpost_wyze_v3_quad_pin.scad) | `tpost_wyze_v3_quad_pin.stl` | Longer lock pin for the 4-way collar |
+| [`scad/tpost_lock_pin.scad`](scad/tpost_lock_pin.scad) | `tpost_lock_pin.stl` | Pin that locks a single-lug collar under a T-post stud |
 
-[`scad/tpost_wyze_v3_mount.scad`](scad/tpost_wyze_v3_mount.scad) is an assembly preview of the camera collar, shelf, and pin.
+[`scad/tpost_wyze_v3_mount.scad`](scad/tpost_wyze_v3_mount.scad) is an assembly preview of the single-camera collar, shelf, and pin. [`scad/tpost_wyze_v3_quad_mount.scad`](scad/tpost_wyze_v3_quad_mount.scad) is the 4-way assembly preview.
 
 Both collars fit a typical 1.25–1.33 lb/ft US studded T-post (about 36–38 mm face, 34–36 mm stem depth, 4.5–5 mm web). Slide the collar down from the top of the post. A stud channel lets the ring pass the nubs. When the collar is at the desired height, push the printed lock pin through the collar slot so it sits under a stud and the mount cannot slide down.
 
@@ -117,6 +119,38 @@ The shelf has no visor or hood. Keep the lens open so the wide field of view is 
 
 Mount the camera above the power box, shelf level, lens pointing at the area you want to watch.
 
+### 4-way Wyze Cam v3 mount
+
+Use this kit when one T-post needs four Wyze Cam v3 cameras covering the four compass directions around the post.
+
+Print:
+
+| File | Quantity | Print orientation |
+| --- | --- | --- |
+| [`scad/tpost_wyze_v3_quad_collar.scad`](scad/tpost_wyze_v3_quad_collar.scad) | 1 | Collar axis vertical, flared entry on the bed |
+| [`scad/tpost_wyze_v3_shelf.scad`](scad/tpost_wyze_v3_shelf.scad) | 4 | Shelf flat on the bed, pocket facing up |
+| [`scad/tpost_wyze_v3_quad_pin.scad`](scad/tpost_wyze_v3_quad_pin.scad) | 1 | Pin flat on the bed |
+
+The 4-way collar reuses the same T-cutout, stud channel, lead-in flare, and `tpost_clearance = 4.0` as the single-camera collar, so it still slides over a mushroomed post top. Four lugs sit 90° apart. `camera_standoff = 8.0` makes each lug 18 mm deep so the camera bodies, magnetic-base tilt travel, and rear USB pigtails stay clear of the neighboring cameras and leave each lens field of view open.
+
+Hardware:
+
+- 4× 1/4"-20 bolts, **1-1/4 inch** long, with nuts or the camera hardware
+- Optional 40 mm steel discs or the Wyze magnetic bases
+- 4× zip ties for the USB drops
+
+Keep `camera_standoff` the same in the quad collar and the quad pin. The longer pin spans the two side lugs. The single-camera `tpost_lock_pin.stl` is too short for this collar.
+
+Assemble:
+
+1. Print four shelves and bolt each rear tab to one collar lug with a 1/4"-20 bolt.
+2. Slide the collar down from the top of the T-post to the camera height.
+3. Push the quad lock pin through the collar slot under a stud.
+4. Set each camera on a shelf pocket, lens pointing outward, and aim the tilt.
+5. Route each USB pigtail through the shelf side slot, down the nearest collar corner groove, and zip-tie it at the corner slot. Continue the four cables down the post to the power box and leave a drip loop at the box.
+
+Mount the 4-way collar above the power-box collar. [`scad/tpost_wyze_v3_quad_mount.scad`](scad/tpost_wyze_v3_quad_mount.scad) shows the assembled collar, four shelves, pin, and preview-only camera envelopes.
+
 ## Pole Surround v1 software
 
 [`software/PoleSurroundV1`](software/PoleSurroundV1) is a concept .NET 10 MVC app that captures the four Wyze Cam v3 cameras on the 4-way collar and stitches them into a 360 surround strip or a top-down view around the pole. It runs without cameras in a simulated mode. See its [README](software/PoleSurroundV1/README.md) for run steps and the RTSP options for the Wyze Cam v3.
@@ -127,7 +161,7 @@ Mount the camera above the power box, shelf level, lens pointing at the area you
 - Layer height: 0.20 mm
 - Perimeters: **4 or more**
 - Infill: 30–40% (50% for the T-post collars)
-- Supports: none for the default orientations (weatherproof base floor down, weatherproof lid roof down, gasket flat, T-post collars with the post axis vertical and the flared entry on the bed, Wyze shelf flat on the bed, lock pin flat on the bed)
+- Supports: none for the default orientations (weatherproof base floor down, weatherproof lid roof down, gasket flat, T-post collars with the post axis vertical and the flared entry on the bed, Wyze shelf flat on the bed, lock pins flat on the bed)
 - Gasket: TPU, 0.20 mm layers, 100% infill, or skip it and use silicone cord
 
 ## Export STLs locally
@@ -150,6 +184,8 @@ That writes:
 - `dist/tpost_lock_pin.stl`
 - `dist/tpost_wyze_v3_collar.stl`
 - `dist/tpost_wyze_v3_shelf.stl`
+- `dist/tpost_wyze_v3_quad_collar.stl`
+- `dist/tpost_wyze_v3_quad_pin.stl`
 
 `make check` also confirms the three weatherproof STLs are present, sit on the print bed, and that the assembled lid and gasket do not collide with the base.
 
@@ -186,13 +222,19 @@ openscad -o dist/tpost_wyze_v3_collar.stl \
 
 openscad -o dist/tpost_wyze_v3_shelf.stl \
   scad/tpost_wyze_v3_shelf.scad
+
+openscad -o dist/tpost_wyze_v3_quad_collar.stl \
+  scad/tpost_wyze_v3_quad_collar.scad
+
+openscad -o dist/tpost_wyze_v3_quad_pin.stl \
+  scad/tpost_wyze_v3_quad_pin.scad
 ```
 
 On a headless machine, prefix OpenSCAD with `xvfb-run -a`.
 
 ## Download STLs from GitHub
 
-Pushes and pull requests run [`.github/workflows/build-stl.yml`](.github/workflows/build-stl.yml), which renders the default `pd65w_standard` weatherproof base, lid, and gasket from their standalone SCAD files, plus both T-post mounts, then stores them as workflow artifacts.
+Pushes and pull requests run [`.github/workflows/build-stl.yml`](.github/workflows/build-stl.yml), which renders the default `pd65w_standard` weatherproof base, lid, and gasket from their standalone SCAD files, plus the T-post mounts, then stores them as workflow artifacts.
 
 Tagged releases (`v*`) and a manual **workflow_dispatch** run with `release_version` (for example `v1.0.0`) publish those STLs on the GitHub Release for that version. Download them from the repository Releases page if you do not want to run OpenSCAD yourself.
 
@@ -213,6 +255,9 @@ scad/tpost_lock_pin.scad           T-post collar lock pin
 scad/tpost_wyze_v3_collar.scad     T-post collar for the Wyze Cam v3
 scad/tpost_wyze_v3_shelf.scad      Wyze Cam v3 shelf, flat on the bed
 scad/tpost_wyze_v3_mount.scad      camera collar / shelf / pin preview
+scad/tpost_wyze_v3_quad_collar.scad  4-way Wyze Cam v3 T-post collar
+scad/tpost_wyze_v3_quad_pin.scad     longer lock pin for the 4-way collar
+scad/tpost_wyze_v3_quad_mount.scad   4-way collar / shelves / pin preview
 Makefile                           local STL export
 scripts/export-stl.sh              same export without make
 scripts/check_weatherproof_fit.py  lid/base clearance and collision check

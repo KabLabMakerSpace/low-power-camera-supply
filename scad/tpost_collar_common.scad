@@ -113,8 +113,8 @@ module tpost_front_lug(lug_h) {
     }
 }
 
-module tpost_lock_pin() {
-    pin_l = collar_span_x + 10.0;
+module tpost_lock_pin(extra_l = 0) {
+    pin_l = collar_span_x + 10.0 + extra_l;
     union() {
         cube([pin_l, pin_w, pin_h]);
         translate([0, -(pin_head - pin_w) / 2, 0])
