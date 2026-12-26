@@ -83,6 +83,7 @@ The power box and Wyze Cam v3 use a compact wrap-around collar. Each collar is a
 | [`scad/tpost_wyze_v3_quad_collar.scad`](scad/tpost_wyze_v3_quad_collar.scad) | [`stl/tpost_wyze_v3_quad_collar.stl`](stl/tpost_wyze_v3_quad_collar.stl) | 4-way collar with a 1/4"-20 lug on each face |
 | [`scad/tpost_wyze_v3_quad_pin.scad`](scad/tpost_wyze_v3_quad_pin.scad) | [`stl/tpost_wyze_v3_quad_pin.stl`](stl/tpost_wyze_v3_quad_pin.stl) | Longer lock pin for the 4-way collar |
 | [`scad/tpost_lock_pin.scad`](scad/tpost_lock_pin.scad) | [`stl/tpost_lock_pin.stl`](stl/tpost_lock_pin.stl) | Pin that locks a single-lug collar under a T-post stud |
+| [`scad/tpost_cantex_fse_shelf.scad`](scad/tpost_cantex_fse_shelf.scad) | [`stl/tpost_cantex_fse_shelf.stl`](stl/tpost_cantex_fse_shelf.stl) | Shelf-link plate that mounts a Cantex FSE box to the power-box collar |
 
 [`scad/tpost_wyze_v3_mount.scad`](scad/tpost_wyze_v3_mount.scad) is an assembly preview of the single-camera collar, shelf, and pin. [`scad/tpost_wyze_v3_quad_mount.scad`](scad/tpost_wyze_v3_quad_mount.scad) is the 4-way assembly preview.
 
@@ -105,6 +106,35 @@ Recommended outdoor orientation:
 1. Mount the power box **below** the camera, lid facing out, box standing vertical.
 2. Put the **PG7 low-voltage gland at the bottom** and the USB-C gland at the top.
 3. Leave a drip loop on the USB-C lead and on the camera power cable so water drips off below each gland.
+
+### Cantex FSE box shelf-link
+
+`tpost_cantex_fse_shelf.stl` mounts a **Cantex 1/2 in. 1-gang 22.5 cu. in. PVC FSE half box** to the existing power-box T-post collar. Compatible box:
+
+- Cantex part **5133363** / **R5133363**
+- Home Depot SKU **202043495**
+- Trade size 1/2 in., one conduit hub, cover sold separately
+
+The plate uses the catalog lug centers from the Cantex FSE drawing: **87.325 mm** horizontal (`E = 3.438 in.`) by **66.675 mm** vertical (`C = 2.625 in.`). Each lug hole is a short **5.2 × 8.0 mm** slot so #8, #10, M4, or M5 hardware can take up PVC molding variance. The ribbed back leaves the nut seats open.
+
+A **44 × 30 mm** bottom notch clears the 1/2 in. hub so a conduit fitting or cable gland can enter from below. The raised center pad stands **10 mm** off the plate and uses the same two **M4 / #8** holes as [`stl/tpost_mount_collar.stl`](stl/tpost_mount_collar.stl) (48.2 mm spacing on the default `pd65w_standard` collar).
+
+Print the plate flat on the bed, Cantex mounting face down, ribs and collar pad up. No supports.
+
+Hardware:
+
+- 4× M4 or #8 screws, about **16–20 mm** long, with washers and nuts, through the Cantex lugs
+- 2× M4 or #8 screws, about **35 mm** long, with washers and nuts, through the collar pad and `tpost_mount_collar` lug
+- Optional: swap the lug screws for #10 or M5 if those fit the molded lug holes
+
+Assemble:
+
+1. Bolt the Cantex box to the plate through the four lugs, hub pointing down, nuts on the ribbed back.
+2. Bolt the collar pad to `tpost_mount_collar` with the two M4 / #8 screws.
+3. Slide that collar onto the T-post, lock it with `tpost_lock_pin.stl`, and bring conduit or a cable gland into the hub from below.
+4. Leave a drip loop under the hub.
+
+This plate replaces the printed weatherproof box on that collar. Keep the camera collar above it, the same way the printed power box is mounted.
 
 ### Wyze Cam v3 shelf
 
@@ -157,7 +187,7 @@ Mount the 4-way collar above the power-box collar. [`scad/tpost_wyze_v3_quad_mou
 - Layer height: 0.20 mm
 - Perimeters: **4 or more**
 - Infill: 30–40% (50% for the T-post collars)
-- Supports: none for the default orientations (weatherproof base floor down, weatherproof lid roof down, gasket flat, T-post collars with the post axis vertical and the flared entry on the bed, Wyze shelf flat on the bed, lock pins flat on the bed)
+- Supports: none for the default orientations (weatherproof base floor down, weatherproof lid roof down, gasket flat, T-post collars with the post axis vertical and the flared entry on the bed, Wyze shelf flat on the bed, Cantex shelf-link flat on the bed with the box face down, lock pins flat on the bed)
 - Gasket: TPU, 0.20 mm layers, 100% infill, or skip it and use silicone cord
 
 ## Preview and download STLs
@@ -173,6 +203,7 @@ The default `pd65w_standard` printable meshes are committed in [`stl/`](stl/). O
 - [`stl/tpost_wyze_v3_shelf.stl`](stl/tpost_wyze_v3_shelf.stl)
 - [`stl/tpost_wyze_v3_quad_collar.stl`](stl/tpost_wyze_v3_quad_collar.stl)
 - [`stl/tpost_wyze_v3_quad_pin.stl`](stl/tpost_wyze_v3_quad_pin.stl)
+- [`stl/tpost_cantex_fse_shelf.stl`](stl/tpost_cantex_fse_shelf.stl)
 
 GitHub Actions automatically rebuilds these STLs and commits any changed files back to `main` when the OpenSCAD sources or build scripts change. You can preview and download the current parts from the repository without rendering them locally.
 
@@ -198,6 +229,7 @@ That writes:
 - `stl/tpost_wyze_v3_shelf.stl`
 - `stl/tpost_wyze_v3_quad_collar.stl`
 - `stl/tpost_wyze_v3_quad_pin.stl`
+- `stl/tpost_cantex_fse_shelf.stl`
 
 `make check` also confirms the three weatherproof STLs are present, sit on the print bed, and that the assembled lid and gasket do not collide with the base.
 
@@ -240,6 +272,10 @@ openscad -o stl/tpost_wyze_v3_quad_collar.stl \
 
 openscad -o stl/tpost_wyze_v3_quad_pin.stl \
   scad/tpost_wyze_v3_quad_pin.scad
+
+openscad -o stl/tpost_cantex_fse_shelf.stl \
+  -D 'module_preset="pd65w_standard"' \
+  scad/tpost_cantex_fse_shelf.scad
 ```
 
 On a headless machine, prefix OpenSCAD with `xvfb-run -a`.
@@ -272,6 +308,7 @@ scad/tpost_wyze_v3_mount.scad      camera collar / shelf / pin preview
 scad/tpost_wyze_v3_quad_collar.scad  4-way Wyze Cam v3 T-post collar
 scad/tpost_wyze_v3_quad_pin.scad     longer lock pin for the 4-way collar
 scad/tpost_wyze_v3_quad_mount.scad   4-way collar / shelves / pin preview
+scad/tpost_cantex_fse_shelf.scad    Cantex FSE box shelf-link for the power-box collar
 stl/                               committed printable STLs for GitHub preview
 Makefile                           local STL export into stl/
 scripts/export-stl.sh              same export without make

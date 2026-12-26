@@ -16,6 +16,7 @@ SCAD_WZ_COLLAR := scad/tpost_wyze_v3_collar.scad
 SCAD_WZ_SHELF  := scad/tpost_wyze_v3_shelf.scad
 SCAD_WZ_QUAD   := scad/tpost_wyze_v3_quad_collar.scad
 SCAD_WZ_QUAD_PIN := scad/tpost_wyze_v3_quad_pin.scad
+SCAD_CANTEX    := scad/tpost_cantex_fse_shelf.scad
 SCAD_TP_LIB := scad/tpost_collar_common.scad
 
 # OpenSCAD 2021.01 needs a display; wrap with xvfb-run when available.
@@ -30,7 +31,8 @@ TP_STLS := $(DIST)/tpost_mount_collar.stl \
            $(DIST)/tpost_wyze_v3_collar.stl \
            $(DIST)/tpost_wyze_v3_shelf.stl \
            $(DIST)/tpost_wyze_v3_quad_collar.stl \
-           $(DIST)/tpost_wyze_v3_quad_pin.stl
+           $(DIST)/tpost_wyze_v3_quad_pin.stl \
+           $(DIST)/tpost_cantex_fse_shelf.stl
 
 IN_STLS := $(DIST)/indoor_base.stl \
            $(DIST)/indoor_lid.stl
@@ -76,6 +78,9 @@ $(DIST)/tpost_wyze_v3_quad_collar.stl: $(SCAD_WZ_QUAD) $(SCAD_TP_LIB) | $(DIST)
 
 $(DIST)/tpost_wyze_v3_quad_pin.stl: $(SCAD_WZ_QUAD_PIN) $(SCAD_TP_LIB) | $(DIST)
 	$(OPENSCAD_RUN) -o $@ $<
+
+$(DIST)/tpost_cantex_fse_shelf.stl: $(SCAD_CANTEX) scad/weatherproof_dims.scad | $(DIST)
+	$(OPENSCAD_RUN) -o $@ -D 'module_preset="$(PRESET)"' $<
 
 $(DIST)/indoor_base.stl: $(SCAD_IN) | $(DIST)
 	$(OPENSCAD_RUN) -o $@ -D 'part="base"' -D 'module_preset="$(PRESET)"' $<
