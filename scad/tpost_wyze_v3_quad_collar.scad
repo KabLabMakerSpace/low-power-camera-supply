@@ -1,5 +1,5 @@
 // =============================================================================
-// 4-way wrap-around T-post collar for Wyze Cam v3 shelves
+// 4-way wrap-around T-post / 1/2" EMT collar for Wyze Cam v3 shelves
 // =============================================================================
 // Same slide-over collar, T-cutout, stud channel, lead-in flare, and lock-pin
 // slot as the single-camera mount. Four 1/4"-20 lugs sit 90° apart so
@@ -7,8 +7,13 @@
 // the shelves out far enough that the camera bodies, tilt travel, and rear
 // USB pigtails stay clear of each other.
 //
+// The open center keeps the T-post cutout and adds a round bore for 1/2" EMT
+// (17.93 mm OD). The collar body is taller than the 22 mm lugs so two side
+// 1/4"-20 clamp screws stay reachable after the shelves are bolted on.
+//
 // Print collar axis vertical, flared entry on the bed. No supports.
 // Pair with four shelves, the longer quad lock pin, and four 1/4"-20 bolts.
+// On EMT, also fit two 1/4"-20 clamp screws in the upper side holes.
 // =============================================================================
 
 /* [T-Post Clearance] */
@@ -33,18 +38,29 @@ $fn = 48;
 
 include <tpost_collar_common.scad>
 
-lug_h       = collar_h;
+/* [1/2 in EMT] */
+// Assigned after the include so these values win over the shared defaults.
+wyze_emt_fit    = true;
+emt_od          = 17.93;  // UL 797 / ANSI C80.3 1/2" trade-size EMT OD
+emt_clearance   = 0.70;   // Radial slip clearance around the conduit
+emt_bore_d      = emt_od + 2 * emt_clearance;
+collar_h        = 36.0;   // Taller body so EMT clamp screws sit above the lugs
+
+lug_h       = 22.0;  // Keep the 34 x 22 mm shelf / Cantex pad
 quad_lug_t  = lug_t + camera_standoff;
 side_lug_y  = (collar_y0 + collar_y1) / 2;
 front_lug_y = collar_y1 - 2.0;
 back_lug_y  = collar_y0 - quad_lug_t + 2.0;
 pin_slot_y  = tpost_face_t + stud_clear_d / 2 - pin_slot_w / 2;
 quad_span_x = collar_span_x + 2 * quad_lug_t;
+emt_screw_z = collar_h - 7.0;  // Above the 22 mm lugs, below the top rim
 
 echo(str("tpost_wyze_v3_quad_collar tpost_clearance=", tpost_clearance,
          " collar=", collar_span_x, "x", collar_span_y,
          " quad_lug_t=", quad_lug_t,
-         " pin_extra=", 2 * quad_lug_t));
+         " pin_extra=", 2 * quad_lug_t,
+         " emt_bore=", emt_bore_d,
+         " screw_z=", emt_screw_z));
 
 module quad_front_lug() {
     translate([-lug_w / 2, front_lug_y, 0])
@@ -109,18 +125,21 @@ module tpost_wyze_v3_quad_collar() {
         }
 
         // 1/4"-20 holes through each lug, matching the shelf rear tab.
-        translate([0, front_lug_y - 1.0, collar_h / 2])
+        translate([0, front_lug_y - 1.0, lug_h / 2])
             rotate([-90, 0, 0])
                 cylinder(d = camera_bolt_d, h = quad_lug_t + 2.0);
-        translate([0, collar_y0 + 1.0, collar_h / 2])
+        translate([0, collar_y0 + 1.0, lug_h / 2])
             rotate([90, 0, 0])
                 cylinder(d = camera_bolt_d, h = quad_lug_t + 2.0);
-        translate([collar_x1 - 1.0, side_lug_y, collar_h / 2])
+        translate([collar_x1 - 1.0, side_lug_y, lug_h / 2])
             rotate([0, 90, 0])
                 cylinder(d = camera_bolt_d, h = quad_lug_t + 2.0);
-        translate([collar_x0 + 1.0, side_lug_y, collar_h / 2])
+        translate([collar_x0 + 1.0, side_lug_y, lug_h / 2])
             rotate([0, -90, 0])
                 cylinder(d = camera_bolt_d, h = quad_lug_t + 2.0);
+
+        // 1/2" EMT bore plus side clamp screws above the shelf lugs.
+        wyze_emt_cuts(collar_x1, emt_screw_z);
 
         // Carry the lock-pin slot through the side lugs so the pin can still
         // be pushed in from either side after the shelves are bolted on.

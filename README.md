@@ -1,6 +1,6 @@
 # Low-power camera supply enclosure
 
-Weatherproof 3D-printed OpenSCAD enclosure for a small USB-C fast-charge buck module. The module takes USB-C power in and feeds a low-voltage DC camera line through screw terminals. Matching T-post collars hold the power box and one or four Wyze Cam v3 cameras on a standard US studded fence post.
+Weatherproof 3D-printed OpenSCAD enclosure for a small USB-C fast-charge buck module. The module takes USB-C power in and feeds a low-voltage DC camera line through screw terminals. Matching collars hold the power box on a standard US studded fence post, and hold one or four Wyze Cam v3 cameras on that T-post or on 1/2" EMT conduit.
 
 The default build is the **PD65W step-down module without a DC barrel jack** (`pd65w_standard`, 32 × 20 mm). That is the 10-pack from AliExpress order 8216757311009078. Other presets and custom caliper measurements stay available.
 
@@ -73,29 +73,55 @@ Tighten each gland onto the cable jacket. Leave a drip loop on both cables so wa
 
 ## T-post mounts
 
-The power box and Wyze Cam v3 use a compact wrap-around collar. Each collar is a rounded ring with a T-shaped interior cutout that slides over a standard US studded T-post, plus a flat lug for the mounting bolts. Shared collar geometry lives in [`scad/tpost_collar_common.scad`](scad/tpost_collar_common.scad). The same collar family also has a 4-way Wyze Cam v3 mount that points cameras at 0°, 90°, 180°, and 270°.
+The power box and Wyze Cam v3 use a compact wrap-around collar. Each collar is a rounded ring with a T-shaped interior cutout that slides over a standard US studded T-post, plus a flat lug for the mounting bolts. The two Wyze camera collars also have a round center bore so the same ring can slide over 1/2" EMT. Shared collar geometry lives in [`scad/tpost_collar_common.scad`](scad/tpost_collar_common.scad). The same collar family also has a 4-way Wyze Cam v3 mount that points cameras at 0°, 90°, 180°, and 270°.
 
 | File | Printed parts | Purpose |
 | --- | --- | --- |
 | [`scad/tpost_mount.scad`](scad/tpost_mount.scad) | [`stl/tpost_mount_collar.stl`](stl/tpost_mount_collar.stl) | Holds the weatherproof power box |
-| [`scad/tpost_wyze_v3_collar.scad`](scad/tpost_wyze_v3_collar.scad) | [`stl/tpost_wyze_v3_collar.stl`](stl/tpost_wyze_v3_collar.stl) | Collar and 1/4"-20 lug for the camera |
+| [`scad/tpost_wyze_v3_collar.scad`](scad/tpost_wyze_v3_collar.scad) | [`stl/tpost_wyze_v3_collar.stl`](stl/tpost_wyze_v3_collar.stl) | Collar and 1/4"-20 lug for the camera; fits a T-post or 1/2" EMT |
 | [`scad/tpost_wyze_v3_shelf.scad`](scad/tpost_wyze_v3_shelf.scad) | [`stl/tpost_wyze_v3_shelf.stl`](stl/tpost_wyze_v3_shelf.stl) | Horizontal Wyze shelf that bolts to the camera collar |
-| [`scad/tpost_wyze_v3_quad_collar.scad`](scad/tpost_wyze_v3_quad_collar.scad) | [`stl/tpost_wyze_v3_quad_collar.stl`](stl/tpost_wyze_v3_quad_collar.stl) | 4-way collar with a 1/4"-20 lug on each face |
+| [`scad/tpost_wyze_v3_quad_collar.scad`](scad/tpost_wyze_v3_quad_collar.scad) | [`stl/tpost_wyze_v3_quad_collar.stl`](stl/tpost_wyze_v3_quad_collar.stl) | 4-way collar with a 1/4"-20 lug on each face; fits a T-post or 1/2" EMT |
 | [`scad/tpost_wyze_v3_quad_pin.scad`](scad/tpost_wyze_v3_quad_pin.scad) | [`stl/tpost_wyze_v3_quad_pin.stl`](stl/tpost_wyze_v3_quad_pin.stl) | Longer lock pin for the 4-way collar |
 | [`scad/tpost_lock_pin.scad`](scad/tpost_lock_pin.scad) | [`stl/tpost_lock_pin.stl`](stl/tpost_lock_pin.stl) | Pin that locks a single-lug collar under a T-post stud |
 | [`scad/tpost_cantex_fse_shelf.scad`](scad/tpost_cantex_fse_shelf.scad) | [`stl/tpost_cantex_fse_shelf.stl`](stl/tpost_cantex_fse_shelf.stl) | Compact plate that mounts a Cantex FSE box to the Wyze camera collar |
 
 [`scad/tpost_wyze_v3_mount.scad`](scad/tpost_wyze_v3_mount.scad) is an assembly preview of the single-camera collar, shelf, and pin. [`scad/tpost_wyze_v3_quad_mount.scad`](scad/tpost_wyze_v3_quad_mount.scad) is the 4-way assembly preview.
 
-Both collars fit a typical 1.25–1.33 lb/ft US studded T-post (about 36–38 mm face, 34–36 mm stem depth, 4.5–5 mm web). Slide the collar down from the top of the post. A stud channel lets the ring pass the nubs. When the collar is at the desired height, push the printed lock pin through the collar slot so it sits under a stud and the mount cannot slide down.
+The power-box collar and both Wyze camera collars fit a typical 1.25–1.33 lb/ft US studded T-post (about 36–38 mm face, 34–36 mm stem depth, 4.5–5 mm web). Slide the collar down from the top of the post. A stud channel lets the ring pass the nubs. When the collar is at the desired height, push the printed lock pin through the collar slot so it sits under a stud and the mount cannot slide down.
+
+The Wyze camera collars keep that T-cutout and add a round bore, so the same printed ring can also slide over 1/2" EMT. The power-box collar stays T-post only.
 
 ### `tpost_clearance` and mushroomed tops
 
-Driven T-posts are often mushroomed at the top. Both collar files expose:
+Driven T-posts are often mushroomed at the top. The collar files expose:
 
 - **`tpost_clearance = 4.0`** — extra millimeters around the T-post cross-section. The T-cutout is oversized by this amount, and the entry end is flared so the collar can slide over a battered top, thick paint, or a slight bend.
 
 If a particular post is badly mushroomed or heavily painted, raise `tpost_clearance` to 5–6 mm and reprint. After the collar is at the desired height, install the lock pin under a stud.
+
+### 1/2" EMT conduit
+
+`tpost_wyze_v3_collar` and `tpost_wyze_v3_quad_collar` fit standard US 1/2" trade-size EMT (UL 797 / ANSI C80.3), nominal outer diameter **0.706 in. (17.93 mm)**. The open center is the union of the existing T-slot and a round bore, so a mushroomed T-post still passes and the conduit has a slip fit.
+
+Both camera collar files expose:
+
+- **`emt_od = 17.93`** — 1/2" EMT outside diameter in millimeters
+- **`emt_clearance = 0.70`** — radial print / slip clearance. The default bore is **19.33 mm**. Raise `emt_clearance` if a printed collar drags on the conduit, then reprint.
+
+The 34 × 22 mm lug face and 1/4"-20 hole are unchanged, so `tpost_wyze_v3_shelf` and `tpost_cantex_fse_shelf` still bolt on.
+
+Smooth EMT has no studs, so the printed lock pin cannot stop the collar from sliding or spinning. Each camera collar has two opposing 6.8 mm side holes for **1/4"-20 clamp screws**:
+
+- Single-camera collar: holes on the left and right walls at mid-height
+- 4-way collar: the ring is 36 mm tall and the lugs stay 22 mm, so the clamp holes sit above the shelves and stay reachable after the cameras are bolted on
+
+EMT hardware:
+
+- 2× **1/4"-20 × 1-1/4 inch** bolts, each with a nut and washer
+- Tighten both screws until they bite the conduit. The lock pin is not used on EMT
+- Optional: a drop of thread locker on the clamp screws if the mast vibrates
+
+On a T-post, leave the clamp holes empty and use the lock pin as before. The clamp screws can also be added on a T-post if the collar feels loose after the pin is in.
 
 ### Power-box orientation
 
@@ -131,7 +157,7 @@ Assemble:
 
 1. Bolt the Cantex box to the four side-tab ears, hub pointing down, nuts on the back of the plate.
 2. Bolt the collar pad to `tpost_wyze_v3_collar` with the 1/4"-20 bolt, the same way `tpost_wyze_v3_shelf` bolts to that lug.
-3. Slide that collar onto the T-post, lock it with `tpost_lock_pin.stl`, and bring conduit or a cable gland into the hub from below.
+3. Slide that collar onto the T-post or 1/2" EMT, lock it with `tpost_lock_pin.stl` on a T-post or with the two 1/4"-20 clamp screws on EMT, and bring conduit or a cable gland into the hub from below.
 4. Leave a drip loop under the hub.
 
 Keep the weatherproof power box on its own `tpost_mount_collar`. The Cantex plate uses the camera-collar 1/4"-20 interface, so it can sit on a single Wyze collar or on one lug of the 4-way collar.
@@ -151,7 +177,7 @@ Mount the camera above the power box, shelf level, lens pointing at the area you
 
 ### 4-way Wyze Cam v3 mount
 
-Use this kit when one T-post needs four Wyze Cam v3 cameras covering the four compass directions around the post.
+Use this kit when one T-post or 1/2" EMT mast needs four Wyze Cam v3 cameras covering the four compass directions around the support.
 
 Print:
 
@@ -161,21 +187,22 @@ Print:
 | [`scad/tpost_wyze_v3_shelf.scad`](scad/tpost_wyze_v3_shelf.scad) | 4 | Shelf flat on the bed, pocket facing up |
 | [`scad/tpost_wyze_v3_quad_pin.scad`](scad/tpost_wyze_v3_quad_pin.scad) | 1 | Pin flat on the bed |
 
-The 4-way collar reuses the same T-cutout, stud channel, lead-in flare, and `tpost_clearance = 4.0` as the single-camera collar, so it still slides over a mushroomed post top. Four lugs sit 90° apart. `camera_standoff = 8.0` makes each lug 18 mm deep so the camera bodies, magnetic-base tilt travel, and rear USB pigtails stay clear of the neighboring cameras and leave each lens field of view open.
+The 4-way collar reuses the same T-cutout, stud channel, lead-in flare, `tpost_clearance = 4.0`, and 1/2" EMT bore as the single-camera collar, so it still slides over a mushroomed post top or EMT. Four lugs sit 90° apart and stay 22 mm tall. The collar body is 36 mm tall so the EMT clamp screws sit above those lugs. `camera_standoff = 8.0` makes each lug 18 mm deep so the camera bodies, magnetic-base tilt travel, and rear USB pigtails stay clear of the neighboring cameras and leave each lens field of view open.
 
 Hardware:
 
 - 4× 1/4"-20 bolts, **1-1/4 inch** long, with nuts or the camera hardware
 - Optional 40 mm steel discs or the Wyze magnetic bases
 - 4× zip ties for the USB drops
+- On EMT: 2× 1/4"-20 × 1-1/4 inch clamp screws with nuts and washers
 
 Keep `camera_standoff` the same in the quad collar and the quad pin. The longer pin spans the two side lugs. The single-camera `tpost_lock_pin.stl` is too short for this collar.
 
 Assemble:
 
 1. Print four shelves and bolt each rear tab to one collar lug with a 1/4"-20 bolt.
-2. Slide the collar down from the top of the T-post to the camera height.
-3. Push the quad lock pin through the collar slot under a stud.
+2. Slide the collar down the T-post or 1/2" EMT to the camera height.
+3. On a T-post, push the quad lock pin through the collar slot under a stud. On EMT, tighten the two upper side clamp screws against the conduit.
 4. Set each camera on a shelf pocket, lens pointing outward, and aim the tilt.
 5. Route each USB pigtail through the shelf side slot, down the nearest collar corner groove, and zip-tie it at the corner slot. Continue the four cables down the post to the power box and leave a drip loop at the box.
 
@@ -298,7 +325,7 @@ scad/weatherproof_params.scad      shared presets, gasket, and lid-fit clearance
 scad/weatherproof_lib.scad         shared base / lid / gasket geometry
 scad/weatherproof_dims.scad        shared box size and mounting-ear spacing
 scad/indoor_enclosure.scad         vented indoor box with wire U-slot
-scad/tpost_collar_common.scad      shared wrap-around T-post collar
+scad/tpost_collar_common.scad      shared wrap-around T-post collar and optional 1/2" EMT bore
 scad/tpost_mount.scad              T-post collar for the power box
 scad/tpost_lock_pin.scad           T-post collar lock pin
 scad/tpost_wyze_v3_collar.scad     T-post collar for the Wyze Cam v3

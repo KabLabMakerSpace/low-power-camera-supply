@@ -2,9 +2,10 @@
 // 4-way Wyze Cam v3 T-post mount assembly preview
 // =============================================================================
 // Print the parts from their standalone files:
-//   tpost_wyze_v3_quad_collar.scad  collar axis vertical
+//   tpost_wyze_v3_quad_collar.scad  collar axis vertical; fits a T-post or 1/2" EMT
 //   tpost_wyze_v3_shelf.scad        shelf flat on the bed, print 4
-//   tpost_wyze_v3_quad_pin.scad     longer locking pin
+//   tpost_wyze_v3_quad_pin.scad     longer locking pin for a T-post; use the
+//                                   upper clamp screws when the support is EMT
 // preview = "assembly" seats four shelves on the collar.
 // preview = "exploded" pulls the shelves and pin away for inspection.
 // Camera envelopes are preview-only and are not printed.

@@ -4,6 +4,8 @@
 // interior cutout, stud channel, and a lock-pin slot that holds the collar
 // under a T-post nub.
 // Include AFTER the parent file assigns T-post dimensions and tpost_clearance.
+// Wyze camera collars reassign wyze_emt_fit, emt_od, emt_clearance, and
+// collar_h AFTER the include so the same ring can slide over 1/2" EMT.
 // =============================================================================
 
 collar_wall     = 7.0;   // Plastic around the T-post cutout
@@ -126,5 +128,68 @@ module tpost_collar_with_lug(lug_h) {
     union() {
         tpost_collar();
         tpost_front_lug(lug_h);
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Optional 1/2" EMT fit. Enabled only when the parent sets wyze_emt_fit = true.
+// The round bore is unioned with the existing T-cutout so a steel T-post,
+// including a mushroomed top, still passes. Defaults keep the power-box collar
+// unchanged.
+// -----------------------------------------------------------------------------
+// Parents that want EMT fit reassign these AFTER the include. OpenSCAD uses
+// the last assignment, so the power-box collar keeps the T-only cutout.
+wyze_emt_fit     = false;
+emt_od           = 17.93;  // 1/2" EMT OD, UL 797 / ANSI C80.3
+emt_clearance    = 0.70;   // Radial slip
+emt_lead_extra   = 1.50;
+emt_screw_d      = 6.8;    // 1/4"-20 clearance
+emt_bore_d       = emt_od + 2 * emt_clearance;
+emt_bore_r       = emt_bore_d / 2;
+emt_cx           = 0.0;
+emt_cy           = (tpost_y_front + tpost_y_back) / 2;
+
+module emt_bore_cutout(h, extra = 0) {
+    translate([emt_cx, emt_cy, 0])
+        cylinder(d = emt_bore_d + 2 * extra, h = h);
+}
+
+module emt_lead_in() {
+    hull() {
+        translate([emt_cx, emt_cy, -0.1])
+            cylinder(d = emt_bore_d + 2 * emt_lead_extra, h = 0.2);
+        translate([emt_cx, emt_cy, lead_in_h])
+            cylinder(d = emt_bore_d, h = 0.2);
+    }
+}
+
+// Horizontal 1/4"-20 hole with a teardrop roof so it prints with the collar
+// axis vertical. dir = +1 starts on +X and cuts toward -X.
+module emt_teardrop_hole_x(dir, outer_x, z, length) {
+    r = emt_screw_d / 2;
+    x0 = (dir > 0) ? outer_x + 1.0 - length : -(outer_x + 1.0);
+    translate([x0, emt_cy, z])
+        rotate([90, 0, 90])
+            linear_extrude(height = length)
+                union() {
+                    circle(d = emt_screw_d);
+                    polygon([[-r * 0.72, 0], [r * 0.72, 0], [0, r + 1.6]]);
+                }
+}
+
+// Two opposing clamp screws that bite 1/2" EMT so the collar cannot slide
+// or spin. outer_x is the outer face the screw enters; z is the hole center.
+module emt_setscrew_cuts(outer_x, z) {
+    hole_len = outer_x + 1.0;  // Reach the pipe centerline
+    emt_teardrop_hole_x(1, outer_x, z, hole_len);
+    emt_teardrop_hole_x(-1, outer_x, z, hole_len);
+}
+
+module wyze_emt_cuts(outer_x, screw_z) {
+    if (wyze_emt_fit) {
+        translate([0, 0, -0.1])
+            emt_bore_cutout(collar_h + 0.2, 0);
+        emt_lead_in();
+        emt_setscrew_cuts(outer_x, screw_z);
     }
 }
