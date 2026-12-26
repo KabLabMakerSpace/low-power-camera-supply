@@ -83,7 +83,7 @@ The power box and Wyze Cam v3 use a compact wrap-around collar. Each collar is a
 | [`scad/tpost_wyze_v3_quad_collar.scad`](scad/tpost_wyze_v3_quad_collar.scad) | [`stl/tpost_wyze_v3_quad_collar.stl`](stl/tpost_wyze_v3_quad_collar.stl) | 4-way collar with a 1/4"-20 lug on each face |
 | [`scad/tpost_wyze_v3_quad_pin.scad`](scad/tpost_wyze_v3_quad_pin.scad) | [`stl/tpost_wyze_v3_quad_pin.stl`](stl/tpost_wyze_v3_quad_pin.stl) | Longer lock pin for the 4-way collar |
 | [`scad/tpost_lock_pin.scad`](scad/tpost_lock_pin.scad) | [`stl/tpost_lock_pin.stl`](stl/tpost_lock_pin.stl) | Pin that locks a single-lug collar under a T-post stud |
-| [`scad/tpost_cantex_fse_shelf.scad`](scad/tpost_cantex_fse_shelf.scad) | [`stl/tpost_cantex_fse_shelf.stl`](stl/tpost_cantex_fse_shelf.stl) | Compact frame that mounts a Cantex FSE box to the Wyze camera collar |
+| [`scad/tpost_cantex_fse_shelf.scad`](scad/tpost_cantex_fse_shelf.scad) | [`stl/tpost_cantex_fse_shelf.stl`](stl/tpost_cantex_fse_shelf.stl) | Compact plate that mounts a Cantex FSE box to the Wyze camera collar |
 
 [`scad/tpost_wyze_v3_mount.scad`](scad/tpost_wyze_v3_mount.scad) is an assembly preview of the single-camera collar, shelf, and pin. [`scad/tpost_wyze_v3_quad_mount.scad`](scad/tpost_wyze_v3_quad_mount.scad) is the 4-way assembly preview.
 
@@ -115,11 +115,11 @@ Recommended outdoor orientation:
 - Home Depot SKU **202043495**
 - Trade size 1/2 in., one conduit hub, cover sold separately
 
-The frame is an open rectangle about **105 × 85 mm**, sized around the four side tabs only. It uses the catalog tab centers from the Cantex FSE drawing: **87.325 mm** horizontal (`E = 3.438 in.`) by **66.675 mm** vertical (`C = 2.625 in.`). Each tab sits on an **18 mm** ear with a short **4.8 × 7.0 mm** slot for #8 or M4 hardware and PVC molding variance. The top and bottom of the box, including the 1/2 in. conduit hub, stay outside the frame, leaving a clear path for a fitting or cable gland from below.
+The plate is a solid compact rectangle about **105 × 85 mm**, sized around the four side tabs only. It uses the catalog tab centers from the Cantex FSE drawing: **87.325 mm** horizontal (`E = 3.438 in.`) by **66.675 mm** vertical (`C = 2.625 in.`). Each tab sits on an **18 mm** ear with a short **4.8 × 7.0 mm** slot for #8 or M4 hardware and PVC molding variance. The area between those holes is filled in for stiffness. The top and bottom of the box, including the 1/2 in. conduit hub, stay outside the plate, leaving a clear path for a fitting or cable gland from below.
 
-The raised center pad is **34 × 22 mm**, matching the Wyze collar lug and the rear tab on `tpost_wyze_v3_shelf`, and stands **8 mm** off the frame. One **6.8 mm** hole takes the same **1/4"-20** bolt as the camera shelf.
+The raised center pad is **34 × 22 mm**, matching the Wyze collar lug and the rear tab on `tpost_wyze_v3_shelf`, and stands **8 mm** off the plate. One **6.8 mm** hole takes the same **1/4"-20** bolt as the camera shelf.
 
-Print the frame flat on the bed, Cantex tab face down, collar pad up. No supports.
+Print the plate flat on the bed, Cantex tab face down, collar pad up. No supports.
 
 Hardware:
 
@@ -129,12 +129,12 @@ Hardware:
 
 Assemble:
 
-1. Bolt the Cantex box to the four side-tab ears, hub pointing down, nuts on the back of the frame.
+1. Bolt the Cantex box to the four side-tab ears, hub pointing down, nuts on the back of the plate.
 2. Bolt the collar pad to `tpost_wyze_v3_collar` with the 1/4"-20 bolt, the same way `tpost_wyze_v3_shelf` bolts to that lug.
 3. Slide that collar onto the T-post, lock it with `tpost_lock_pin.stl`, and bring conduit or a cable gland into the hub from below.
 4. Leave a drip loop under the hub.
 
-Keep the weatherproof power box on its own `tpost_mount_collar`. The Cantex frame uses the camera-collar 1/4"-20 interface, so it can sit on a single Wyze collar or on one lug of the 4-way collar.
+Keep the weatherproof power box on its own `tpost_mount_collar`. The Cantex plate uses the camera-collar 1/4"-20 interface, so it can sit on a single Wyze collar or on one lug of the 4-way collar.
 
 ### Wyze Cam v3 shelf
 
@@ -187,7 +187,7 @@ Mount the 4-way collar above the power-box collar. [`scad/tpost_wyze_v3_quad_mou
 - Layer height: 0.20 mm
 - Perimeters: **4 or more**
 - Infill: 30–40% (50% for the T-post collars)
-- Supports: none for the default orientations (weatherproof base floor down, weatherproof lid roof down, gasket flat, T-post collars with the post axis vertical and the flared entry on the bed, Wyze shelf flat on the bed, Cantex tab frame flat on the bed with the tab face down, lock pins flat on the bed)
+- Supports: none for the default orientations (weatherproof base floor down, weatherproof lid roof down, gasket flat, T-post collars with the post axis vertical and the flared entry on the bed, Wyze shelf flat on the bed, Cantex tab plate flat on the bed with the tab face down, lock pins flat on the bed)
 - Gasket: TPU, 0.20 mm layers, 100% infill, or skip it and use silicone cord
 
 ## Preview and download STLs
@@ -307,7 +307,7 @@ scad/tpost_wyze_v3_mount.scad      camera collar / shelf / pin preview
 scad/tpost_wyze_v3_quad_collar.scad  4-way Wyze Cam v3 T-post collar
 scad/tpost_wyze_v3_quad_pin.scad     longer lock pin for the 4-way collar
 scad/tpost_wyze_v3_quad_mount.scad   4-way collar / shelves / pin preview
-scad/tpost_cantex_fse_shelf.scad    compact Cantex FSE tab frame for the Wyze camera collar
+scad/tpost_cantex_fse_shelf.scad    compact Cantex FSE tab plate for the Wyze camera collar
 stl/                               committed printable STLs for GitHub preview
 Makefile                           local STL export into stl/
 scripts/export-stl.sh              same export without make
