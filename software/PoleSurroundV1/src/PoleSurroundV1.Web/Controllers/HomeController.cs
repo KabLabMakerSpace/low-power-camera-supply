@@ -12,10 +12,10 @@ public sealed class HomeController : Controller
 
     public HomeController(RigState rig) => _rig = rig;
 
-    /// <summary>Live page: the stitched view (surround strip or top-down) and the four camera tiles.</summary>
+    /// <summary>Live page: the stitched view (bird's-eye top-down by default, or the surround strip) and the four camera tiles.</summary>
     public IActionResult Index(string? mode)
     {
-        mode = FeedHub.IsStitchedMode(mode ?? "") ? mode!.ToLowerInvariant() : FeedHub.Surround;
+        mode = FeedHub.IsStitchedMode(mode ?? "") ? mode!.ToLowerInvariant() : FeedHub.TopDown;
         var o = _rig.Options;
         var effective = _rig.Current.Cameras;
         var model = new LiveViewModel
@@ -23,6 +23,7 @@ public sealed class HomeController : Controller
             Mode = mode,
             CaptureMode = o.Mode.ToString(),
             AspectRatio = mode == FeedHub.TopDown ? 1.0 : (double)o.Panorama.Width / o.Panorama.Height,
+            RangeM = o.TopDown.RangeM,
             Labels = LiveViewModel.BuildLabels(mode, o, effective),
             Cameras = o.Cameras.Select(c => new CameraTile(c.Id, c.Name, _rig.Effective(c.Id)!.YawDeg, c.Enabled)).ToList(),
         };

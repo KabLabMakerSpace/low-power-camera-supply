@@ -78,8 +78,8 @@ public sealed class CameraOptions
     /// <summary>Direction the lens points, degrees clockwise from the T-post stud face, seen from above.</summary>
     public double YawDeg { get; set; }
 
-    /// <summary>Up/down aim. Negative points the lens below the horizon.</summary>
-    public double TiltDeg { get; set; } = -15;
+    /// <summary>Up/down aim. Negative points the lens below the horizon. About -30 suits the bird's-eye view.</summary>
+    public double TiltDeg { get; set; } = -30;
 
     public double RollDeg { get; set; }
 
@@ -107,9 +107,9 @@ public sealed class PanoramaOptions
 
     public int Height { get; set; } = 240;
 
-    public double MinElevationDeg { get; set; } = -42;
+    public double MinElevationDeg { get; set; } = -60;
 
-    public double MaxElevationDeg { get; set; } = 18;
+    public double MaxElevationDeg { get; set; } = 2;
 
     /// <summary>
     /// Distance at which the cameras' views are lined up. Anything near this distance stitches cleanly;
@@ -124,10 +124,10 @@ public sealed class PanoramaOptions
 /// <summary>Bird's-eye view of the ground around the pole.</summary>
 public sealed class TopDownOptions
 {
-    public int SizePx { get; set; } = 720;
+    public int SizePx { get; set; } = 800;
 
     /// <summary>Metres from the pole to the edge of the square.</summary>
-    public double RangeM { get; set; } = 6;
+    public double RangeM { get; set; } = 5;
 
     /// <summary>Radius of the grey pole marker drawn in the middle.</summary>
     public double PoleMarkerRadiusM { get; set; } = 0.15;

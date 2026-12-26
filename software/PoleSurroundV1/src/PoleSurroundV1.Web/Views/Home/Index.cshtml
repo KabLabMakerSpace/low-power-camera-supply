@@ -4,8 +4,8 @@
 }
 <div class="toolbar">
     <div class="tabs">
+        <a class="@(Model.Mode == "topdown" ? "on" : "")" asp-action="Index" asp-route-mode="topdown">Bird's-eye</a>
         <a class="@(Model.Mode == "surround" ? "on" : "")" asp-action="Index" asp-route-mode="surround">360 surround</a>
-        <a class="@(Model.Mode == "topdown" ? "on" : "")" asp-action="Index" asp-route-mode="topdown">Top-down</a>
     </div>
     <div class="meta">
         Source: <strong>@Model.CaptureMode</strong>
@@ -14,6 +14,15 @@
 </div>
 
 <partial name="_StitchedView" model="(Model.Mode, Model.AspectRatio, Model.Labels)" />
+
+@if (Model.Mode == "topdown")
+{
+    <p class="hint center">
+        Looking straight down on the ground around the pole. The grey dot is the pole and the stud face is at the top.
+        The view reaches @Model.RangeM.ToString("0.#", CultureInfo.InvariantCulture) m from the pole to each edge.
+        Striped areas are ground no camera can see, such as the patch right under the cameras.
+    </p>
+}
 
 <h2>Cameras</h2>
 <div class="tiles">

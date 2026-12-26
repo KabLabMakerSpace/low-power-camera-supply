@@ -13,6 +13,7 @@ public sealed class LiveViewModel
     public required string Mode { get; init; }
     public required string CaptureMode { get; init; }
     public required double AspectRatio { get; init; }
+    public double RangeM { get; init; }
     public required IReadOnlyList<CompassLabel> Labels { get; init; }
     public required IReadOnlyList<CameraTile> Cameras { get; init; }
 

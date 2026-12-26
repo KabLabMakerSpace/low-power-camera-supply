@@ -153,7 +153,7 @@ Mount the 4-way collar above the power-box collar. [`scad/tpost_wyze_v3_quad_mou
 
 ## Pole Surround v1 software
 
-[`software/PoleSurroundV1`](software/PoleSurroundV1) is a concept .NET 10 MVC app that captures the four Wyze Cam v3 cameras on the 4-way collar and stitches them into a 360 surround strip or a top-down view around the pole. It runs without cameras in a simulated mode. See its [README](software/PoleSurroundV1/README.md) for run steps and the RTSP options for the Wyze Cam v3.
+[`software/PoleSurroundV1`](software/PoleSurroundV1) is a concept .NET 10 MVC app that captures the four Wyze Cam v3 cameras on the 4-way collar and stitches them into a bird's-eye view of the ground around the pole, plus a 360 surround strip. It runs without cameras in a simulated mode. See its [README](software/PoleSurroundV1/README.md) for run steps and the RTSP options for the Wyze Cam v3.
 
 ## Print settings
 

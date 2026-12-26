@@ -5,7 +5,10 @@ namespace PoleSurroundV1.Core.Stitching;
 /// <summary>Applies a <see cref="StitchLut"/> to the latest camera frames.</summary>
 public static class Stitcher
 {
+    /// <summary>Main colour of areas no camera sees. They are drawn with diagonal stripes of this and <see cref="NoCoverageStripe"/>.</summary>
     public static readonly (byte R, byte G, byte B) NoCoverageColor = (18, 20, 28);
+
+    public static readonly (byte R, byte G, byte B) NoCoverageStripe = (44, 47, 58);
     public static readonly (byte R, byte G, byte B) PoleColor = (110, 110, 118);
 
     /// <summary>
@@ -48,7 +51,7 @@ public static class Stitcher
 
                 if (w0 <= 0 && w1 <= 0)
                 {
-                    (dst[o], dst[o + 1], dst[o + 2]) = NoCoverageColor;
+                    (dst[o], dst[o + 1], dst[o + 2]) = IsUnseen(i, j) ? NoCoverageStripe : NoCoverageColor;
                     continue;
                 }
 
@@ -63,6 +66,9 @@ public static class Stitcher
             }
         });
     }
+
+    /// <summary>True on the stripes of the hatch pattern used for unseen areas.</summary>
+    public static bool IsUnseen(int x, int y) => ((x + y) / 6) % 3 == 0;
 
     private static byte ToByte(float value) => (byte)Math.Clamp((int)(value + 0.5f), 0, 255);
 

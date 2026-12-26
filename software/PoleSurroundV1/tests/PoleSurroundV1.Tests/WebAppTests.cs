@@ -25,6 +25,26 @@ public class WebAppTests : IClassFixture<WebApplicationFactory<Program>>
         Assert.Contains("Pole Surround", html);
     }
 
+    [Fact]
+    public async Task Home_page_opens_on_the_birds_eye_view()
+    {
+        var html = await _factory.CreateClient().GetStringAsync("/");
+        Assert.Contains("/stream/stitched/topdown", html);
+        Assert.DoesNotContain("/stream/stitched/surround", html);
+    }
+
+    [Fact]
+    public void Shipped_tilt_sees_the_ground_a_metre_from_the_pole_on_every_side()
+    {
+        var rig = _factory.Services.GetRequiredService<RigState>();
+        var o = rig.Options;
+        var lut = PoleSurroundV1.Core.Stitching.StitchLutBuilder.BuildTopDown(rig.Current.Models, o.TopDown, 0, o.FeatherFraction);
+        double pxPerM = o.TopDown.SizePx / (2 * o.TopDown.RangeM);
+        int c = o.TopDown.SizePx / 2, d = (int)(1.0 * pxPerM);
+        foreach (var (x, y) in new[] { (c, c - d), (c + d, c), (c, c + d), (c - d, c) })
+            Assert.True(lut.Cam0[y * lut.Width + x] >= 0, $"ground at ({x},{y}) not seen");
+    }
+
     [Theory]
     [InlineData("/snapshot/stitched/surround.jpg")]
     [InlineData("/snapshot/stitched/topdown.jpg")]

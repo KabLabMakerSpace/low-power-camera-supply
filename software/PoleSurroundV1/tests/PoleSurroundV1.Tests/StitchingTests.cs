@@ -109,8 +109,8 @@ public class StitchingTests
         Stitcher.Render(lut, frames, output);
 
         int row = lut.Height / 2;
-        Assert.NotEqual(Stitcher.NoCoverageColor, output.GetPixel(lut.Width / 2, row)); // front
-        Assert.Equal(Stitcher.NoCoverageColor, output.GetPixel(2, row));                // straight back
+        Assert.False(IsUnseen(output.GetPixel(lut.Width / 2, row))); // front
+        Assert.True(IsUnseen(output.GetPixel(2, row)));                // straight back
     }
 
     [Fact]
@@ -121,8 +121,11 @@ public class StitchingTests
         var wrong = Enumerable.Repeat<RgbFrame?>(new RgbFrame(64, 36), 4).ToList();
         var output = new RgbFrame(120, 30);
         Stitcher.Render(lut, wrong, output);
-        Assert.Equal(Stitcher.NoCoverageColor, output.GetPixel(60, 15));
+        Assert.True(IsUnseen(output.GetPixel(60, 15)));
     }
+
+    private static bool IsUnseen((byte R, byte G, byte B) p) =>
+        p == Stitcher.NoCoverageColor || p == Stitcher.NoCoverageStripe;
 
     /// <summary>Mean per-channel difference between the stitched strip and a direct render from the pole centre.</summary>
     private static double StitchError(List<CameraModel> models, IReadOnlyList<RgbFrame?> frames, PoleRigOptions o, SimulatedWorld world)

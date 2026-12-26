@@ -59,7 +59,7 @@ public sealed class CalibrateController : Controller
 
     private CalibrateViewModel Build(string? mode, string? message, string? error) => new()
     {
-        Mode = FeedHub.IsStitchedMode(mode ?? "") ? mode!.ToLowerInvariant() : FeedHub.Surround,
+        Mode = FeedHub.IsStitchedMode(mode ?? "") ? mode!.ToLowerInvariant() : FeedHub.TopDown,
         Cameras = _rig.ConfiguredCameras
             .Where(c => c.Enabled)
             .Select(c => (c, CalibrationForm.From(_rig.Effective(c.Id)!)))

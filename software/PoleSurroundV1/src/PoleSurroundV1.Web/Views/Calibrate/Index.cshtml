@@ -5,8 +5,8 @@
 }
 <div class="toolbar">
     <div class="tabs">
+        <a class="@(Model.Mode == "topdown" ? "on" : "")" asp-action="Index" asp-route-mode="topdown">Bird's-eye</a>
         <a class="@(Model.Mode == "surround" ? "on" : "")" asp-action="Index" asp-route-mode="surround">360 surround</a>
-        <a class="@(Model.Mode == "topdown" ? "on" : "")" asp-action="Index" asp-route-mode="topdown">Top-down</a>
     </div>
     <div class="meta">
         <form method="post" asp-action="Save" asp-route-mode="@Model.Mode" class="inline">

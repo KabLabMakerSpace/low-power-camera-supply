@@ -1,17 +1,18 @@
 # Pole Surround v1
 
-A concept .NET 10 MVC app that captures video from the four Wyze Cam v3 cameras on the 4-way T-post collar and stitches them into one new feed. It has two views:
-
-- **360 surround**: one strip around the pole, compass angle left to right.
-- **Top-down**: a bird's-eye view of the ground around the pole, with the pole in the middle.
+A concept .NET 10 MVC app that captures video from the four Wyze Cam v3 cameras on the 4-way T-post collar and stitches them into one new feed. Its main output is a **bird's-eye view**: the ground around the pole seen from straight above, with the pole in the middle and the stud face at the top. It also has a **360 surround** strip around the pole, compass angle left to right.
 
 It runs without any cameras in **Simulated** mode, which renders a test yard (gridded grass, distance rings, a painted fence ring every 10°, and a red ball circling the pole). Bad stitching shows up there as broken lines. Switch to **Ffmpeg** mode to use real cameras over RTSP, or recorded video files.
 
 This is a v1 concept build. The geometry and blending are real, but the lens model has not been calibrated against an actual Wyze Cam v3 yet. See [What to fill in](#what-to-fill-in) and [Limits of v1](#limits-of-v1).
 
-| 360 surround (simulated) | Top-down (simulated) |
-| --- | --- |
-| ![Simulated 360 surround strip](docs/simulated-surround.jpg) | ![Simulated top-down view](docs/simulated-topdown.jpg) |
+![Simulated bird's-eye view of the ground around the pole](docs/simulated-topdown.jpg)
+
+The bird's-eye view above comes from the simulated yard. The rings are 1 m apart, the red line runs out from the stud face, and the striped square in the middle is the ground right under the cameras that none of them can see. The red ball is a test object circling the pole. It looks stretched because it stands up off the ground (see [Limits of v1](#limits-of-v1)).
+
+The 360 surround strip from the same cameras:
+
+![Simulated 360 surround strip](docs/simulated-surround.jpg)
 
 ## Run it (Windows)
 
@@ -22,7 +23,7 @@ cd C:\_git\low-power-camera-supply\software\PoleSurroundV1
 dotnet run --project src\PoleSurroundV1.Web
 ```
 
-Open http://localhost:5180. It starts in Simulated mode.
+Open http://localhost:5180. It starts in Simulated mode and shows the bird's-eye view first.
 
 Run the tests:
 
@@ -34,11 +35,11 @@ dotnet test PoleSurroundV1.slnx
 
 | URL | What it is |
 | --- | --- |
-| `/` | Live page: stitched view (switch between 360 surround and top-down) plus the four camera tiles |
+| `/` | Live page: the bird's-eye view (or the 360 surround strip, from the tab) plus the four camera tiles |
 | `/Cameras` | Each camera's source, aim, state, frame rate and last error, plus stitch coverage |
 | `/Calibrate` | Adjust each camera's yaw, tilt, roll, field of view and lens terms while watching the stitched view, then save |
 | `/stream/stitched/surround` | Stitched 360 feed as MJPEG |
-| `/stream/stitched/topdown` | Stitched top-down feed as MJPEG |
+| `/stream/stitched/topdown` | Stitched bird's-eye feed as MJPEG |
 | `/stream/camera/{id}` | One camera as MJPEG (`front`, `right`, `back`, `left`) |
 | `/snapshot/stitched/{mode}.jpg`, `/snapshot/camera/{id}.jpg` | Single JPEG frames |
 | `/api/status` | JSON health of the cameras and the stitcher |
@@ -96,8 +97,8 @@ These values depend on how the rig is installed. The defaults are placeholders:
 
 | Setting | Default | What to put |
 | --- | --- | --- |
-| `Cameras[].HeightM` | 1.5 | Ground to lens centre, in metres. Matters most for the top-down view. |
-| `Cameras[].TiltDeg` | -15 | How far each camera is tipped down on its magnetic base. A phone level app on the camera front works. |
+| `Cameras[].HeightM` | 1.5 | Ground to lens centre, in metres. Matters most for the bird's-eye view: a wrong height makes the ground look too big or too small. |
+| `Cameras[].TiltDeg` | -30 | How far each camera is tipped down on its magnetic base. A phone level app on the camera front works. See [Aiming for the bird's-eye view](#aiming-for-the-birds-eye-view). |
 | `RigHeadingDeg` | 0 | Compass heading the stud face points to (0 = north, 90 = east). Used for the N/E/S/W labels and `NorthUp`. |
 | `Cameras[].Source` | bridge URLs | Your four RTSP URLs. |
 | `Cameras[].HfovDeg` | 114 | An estimate. Wyze lists the v3 at 130°, and an equidistant lens with 114° across gives about 130° on the diagonal. Fine-tune on the Calibrate page. |
@@ -111,16 +112,29 @@ Other settings:
 | `CaptureWidth` × `CaptureHeight` | 640 × 360 | Every camera is scaled to this before stitching. |
 | `CaptureFps`, `OutputFps` | 10, 10 | Higher costs CPU. |
 | `Panorama.SceneDistanceM` | 8 | Distance where the camera views line up best. Set it near where the interesting things usually are. |
-| `Panorama.MinElevationDeg`, `MaxElevationDeg` | -42, 18 | Vertical range of the strip. |
-| `TopDown.RangeM` | 6 | Metres from the pole to the edge of the top-down square. |
+| `Panorama.MinElevationDeg`, `MaxElevationDeg` | -60, 2 | Vertical range of the strip. Match it to the camera tilt. |
+| `TopDown.SizePx` | 800 | Size of the square bird's-eye image. |
+| `TopDown.RangeM` | 5 | Metres from the pole to the edge of the bird's-eye square. |
 | `NorthUp` (both views) | false | Turns the view so north is at the top or centre instead of the stud face. |
 | `FeatherFraction` | 0.12 | How wide the blend zone at each image edge is. |
 | `CalibrationFile` | `App_Data/calibration.json` | Where the Calibrate page saves. These values override `appsettings.json`. |
 
+## Aiming for the bird's-eye view
+
+The bird's-eye view is built from the ground each camera sees. Tipping the cameras further down shrinks the blind patch under the pole, but each camera then sees less far out. With the default 1.5 m lens height and the 114° lens estimate:
+
+| Camera tilt | Blind patch around the pole | Ground seen out to |
+| --- | --- | --- |
+| 15° down | about 1.4 m | the horizon |
+| 30° down (default) | about 0.8 m | just above the horizon |
+| 45° down | about 0.35 m | about 6.5 m |
+
+Mounting the cameras higher spreads the view further out at the same tilt. Keep all four at the same tilt so the seams line up easily.
+
 ## Calibrating
 
 1. Open `/Calibrate`. The stitched view is at the top, with one card per camera below.
-2. Get the **tilt** and **height** right first. Then use the **top-down** view: ground lines and edges should run straight through the blend zones between cameras.
+2. Get the **tilt** and **height** right first. Then use the **bird's-eye** view: ground lines and edges should run straight through the blend zones between cameras.
 3. Nudge **yaw** to line up things at about `SceneDistanceM` in the 360 view. Use **roll** to level the horizon and **HFOV** to match the scale across a seam.
 4. Press **Save calibration**. The values go to `App_Data/calibration.json` and load on the next start.
 
@@ -148,7 +162,8 @@ tests/PoleSurroundV1.Tests/  xUnit: lens math, stitch accuracy on the test yard,
 ## Limits of v1
 
 - **Parallax.** The four lenses are about 20 cm apart across the pole. Things near `SceneDistanceM`, or flat on the ground, line up. Things much closer (a person 1 m from the pole) show a seam or a double edge.
-- **Blind circle.** At the default 1.5 m height and 15° tilt, the cameras can't see the ground within about 1.4 m of the pole. The top-down view leaves that area dark. Tilting the cameras further down shrinks it, but shows less of the horizon.
+- **Things that stand up smear outward.** The bird's-eye view treats everything as if it were painted on flat ground. A person, a post or a parked car gets stretched away from the pole, and it can look doubled where two cameras blend. Every bird's-eye camera system has this; flat things like paths, grass and markings look right.
+- **Blind patch.** At the default 1.5 m height and 30° tilt, the cameras can't see the ground within about 0.8 m of the pole. The bird's-eye view draws that patch with stripes.
 - **No exposure matching.** If one camera faces the sun, its part of the image will look brighter or darker than its neighbours.
 - **Lens model.** The equidistant model with 114° is an estimate of the Wyze Cam v3 lens. A proper checkerboard calibration would make seams tighter.
 - **Night mode.** In IR mode the cameras send grey images. The stitch should work the same way, but this hasn't been tried.
