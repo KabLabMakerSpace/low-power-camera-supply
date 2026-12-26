@@ -79,8 +79,8 @@ $(DIST)/tpost_wyze_v3_quad_collar.stl: $(SCAD_WZ_QUAD) $(SCAD_TP_LIB) | $(DIST)
 $(DIST)/tpost_wyze_v3_quad_pin.stl: $(SCAD_WZ_QUAD_PIN) $(SCAD_TP_LIB) | $(DIST)
 	$(OPENSCAD_RUN) -o $@ $<
 
-$(DIST)/tpost_cantex_fse_shelf.stl: $(SCAD_CANTEX) scad/weatherproof_dims.scad | $(DIST)
-	$(OPENSCAD_RUN) -o $@ -D 'module_preset="$(PRESET)"' $<
+$(DIST)/tpost_cantex_fse_shelf.stl: $(SCAD_CANTEX) | $(DIST)
+	$(OPENSCAD_RUN) -o $@ $<
 
 $(DIST)/indoor_base.stl: $(SCAD_IN) | $(DIST)
 	$(OPENSCAD_RUN) -o $@ -D 'part="base"' -D 'module_preset="$(PRESET)"' $<
