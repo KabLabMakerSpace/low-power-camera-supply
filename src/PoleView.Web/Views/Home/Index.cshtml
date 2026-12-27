@@ -1,0 +1,121 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Live Bird's-Eye View";
+    var streamUrl = $"{Context.Request.Scheme}://{Context.Request.Host}/stream/birdseye.mjpg";
+}
+
+<div class="row g-3 align-items-start">
+    <!-- Primary Stitched Bird's-Eye View -->
+    <div class="col-12 col-xl-7">
+        <div class="card pv-card">
+            <div class="card-header pv-card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                    <h1 class="h5 mb-0 fw-semibold">Stitched 360° Bird's-Eye View</h1>
+                    <div class="small text-secondary">
+                        Orthographic ground projection centered on pole (<span id="metric-coverage">@((Model.Config.CoverageRadiusMeters * 2).ToString("0.#"))m × @((Model.Config.CoverageRadiusMeters * 2).ToString("0.#"))m</span>)
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-sm btn-outline-light" href="/stream/birdseye.jpg" download="poleview-birdseye.jpg">
+                        Snapshot
+                    </a>
+                    <button type="button" class="btn btn-sm btn-outline-info" id="btn-copy-url" data-stream-url="@streamUrl">
+                        Copy MJPEG URL
+                    </button>
+                    <a class="btn btn-sm btn-primary" asp-controller="Calibration" asp-action="Index">
+                        Calibrate
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-body p-2 p-md-3">
+                <div class="pv-birdseye-frame">
+                    <img id="birdseye-stream"
+                         src="/stream/birdseye.mjpg"
+                         alt="Live stitched bird's-eye view surrounding the pole"
+                         class="img-fluid rounded" />
+                </div>
+
+                <!-- Overlay & Telemetry Bar -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3 pt-2 border-top border-secondary-subtle">
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input overlay-toggle" type="checkbox" role="switch"
+                                   id="toggle-compass" data-key="showCompassOverlay"
+                                   @(Model.Config.ShowCompassOverlay ? "checked" : "") />
+                            <label class="form-check-label small" for="toggle-compass">Compass</label>
+                        </div>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input overlay-toggle" type="checkbox" role="switch"
+                                   id="toggle-rings" data-key="showRangeRings"
+                                   @(Model.Config.ShowRangeRings ? "checked" : "") />
+                            <label class="form-check-label small" for="toggle-rings">Range Rings</label>
+                        </div>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input overlay-toggle" type="checkbox" role="switch"
+                                   id="toggle-seams" data-key="showSeamGuides"
+                                   @(Model.Config.ShowSeamGuides ? "checked" : "") />
+                            <label class="form-check-label small" for="toggle-seams">Seam Guides</label>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3 small font-monospace text-secondary">
+                        <span>FPS: <strong class="text-light" id="metric-fps">@Model.Status.Fps.ToString("0.0")</strong></span>
+                        <span>Stitch: <strong class="text-light" id="metric-stitch-ms">@Model.Status.LastStitchMs.ToString("0.0") ms</strong></span>
+                        <span>Cameras: <strong class="text-info" id="metric-active-cams">@Model.Status.ActiveCameraCount / @Model.Config.Cameras.Count</strong></span>
+                        <span>Output: <strong class="text-light" id="metric-resolution">@Model.Config.OutputWidth×@Model.Config.OutputHeight</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4 Source Camera Feeds -->
+    <div class="col-12 col-xl-5">
+        <div class="card pv-card">
+            <div class="card-header pv-card-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="h6 mb-0 fw-semibold">Pole Camera Feeds (4-Way Collar)</h2>
+                    <div class="small text-secondary">Raw perspective streams feeding the ground-plane stitcher</div>
+                </div>
+                <span class="badge bg-secondary-subtle text-light-emphasis">0° / 90° / 180° / 270°</span>
+            </div>
+
+            <div class="card-body p-2 p-md-3">
+                <div class="row g-2 g-md-3">
+                    @foreach (var cam in Model.Config.Cameras)
+                    {
+                        var runtime = Model.Status.Cameras.FirstOrDefault(c => c.Id == cam.Id);
+                        <div class="col-12 col-sm-6">
+                            <div class="pv-cam-tile" data-cam-id="@cam.Id">
+                                <div class="pv-cam-header d-flex justify-content-between align-items-center px-2 py-1">
+                                    <span class="small fw-semibold text-truncate">@cam.Name</span>
+                                    <span class="badge pv-cam-state @(cam.Enabled ? "bg-success-subtle text-success-emphasis" : "bg-secondary")"
+                                          data-role="state">@(runtime?.State ?? (cam.Enabled ? "Connecting" : "Disabled"))</span>
+                                </div>
+                                <div class="pv-cam-video">
+                                    <img src="/stream/camera/@(cam.Id).mjpg"
+                                         alt="@cam.Name camera feed"
+                                         class="w-100 h-100 object-fit-cover" />
+                                </div>
+                                <div class="pv-cam-footer d-flex justify-content-between align-items-center px-2 py-1 small font-monospace text-secondary">
+                                    <span class="text-truncate me-2" title="@cam.StreamUrl" data-role="url">@cam.StreamUrl</span>
+                                    <span class="text-nowrap" data-role="fps">@((runtime?.Fps ?? 0).ToString("0.0")) fps</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="alert alert-dark border-secondary-subtle mt-3 mb-0 py-2 px-3 small">
+                    <div class="fw-semibold text-light mb-1">External NVR / Home Assistant / VLC Stream</div>
+                    <code class="text-info user-select-all">@streamUrl</code>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+}

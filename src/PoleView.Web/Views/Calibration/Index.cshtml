@@ -1,0 +1,125 @@
+@model CalibrationViewModel
+@{
+    ViewData["Title"] = "Cameras & Calibration";
+}
+
+<div class="row g-3 align-items-start">
+    <!-- Configuration Form -->
+    <div class="col-12 col-xl-7">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h1 class="h4 mb-0 fw-semibold">Cameras &amp; Bird's-Eye Calibration</h1>
+                <div class="small text-secondary">
+                    Configure 4 pole camera stream URLs (RTSP, MJPEG, Snapshot, or <code>sim://</code>) and ground-plane projection geometry.
+                </div>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-warning" id="btn-reset-defaults">
+                    Reset Defaults
+                </button>
+                <button type="button" class="btn btn-sm btn-primary" id="btn-save-config">
+                    Apply &amp; Save
+                </button>
+            </div>
+        </div>
+
+        <div id="cal-alert" class="alert d-none py-2 px-3 small" role="alert"></div>
+
+        <!-- Global Stitcher Settings -->
+        <div class="card pv-card mb-3">
+            <div class="card-header pv-card-header">
+                <h2 class="h6 mb-0 fw-semibold">Bird's-Eye Output &amp; Blending</h2>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small" for="cfg-outputWidth">Output Width (px)</label>
+                        <input type="number" class="form-control form-control-sm" id="cfg-outputWidth" min="240" max="1920" step="16" />
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small" for="cfg-outputHeight">Output Height (px)</label>
+                        <input type="number" class="form-control form-control-sm" id="cfg-outputHeight" min="240" max="1920" step="16" />
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small" for="cfg-coverageRadiusMeters">Radius (m)</label>
+                        <input type="number" class="form-control form-control-sm" id="cfg-coverageRadiusMeters" min="2" max="50" step="0.5" />
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small" for="cfg-poleBlindSpotRadiusMeters">Pole Blind Spot (m)</label>
+                        <input type="number" class="form-control form-control-sm" id="cfg-poleBlindSpotRadiusMeters" min="0" max="5" step="0.05" />
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small" for="cfg-targetFps">Target FPS</label>
+                        <input type="number" class="form-control form-control-sm" id="cfg-targetFps" min="1" max="30" step="1" />
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small" for="cfg-blendFeatherDegrees">Blend Feather (°)</label>
+                        <input type="number" class="form-control form-control-sm" id="cfg-blendFeatherDegrees" min="2" max="45" step="1" />
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small" for="cfg-jpegQuality">JPEG Quality</label>
+                        <input type="number" class="form-control form-control-sm" id="cfg-jpegQuality" min="35" max="98" step="1" />
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small" for="cfg-rangeRingSpacingMeters">Ring Spacing (m)</label>
+                        <input type="number" class="form-control form-control-sm" id="cfg-rangeRingSpacingMeters" min="0.5" max="20" step="0.5" />
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small" for="cfg-captureWidth">Decode Width</label>
+                        <input type="number" class="form-control form-control-sm" id="cfg-captureWidth" min="160" max="1920" step="16" />
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label small" for="cfg-captureHeight">Decode Height</label>
+                        <input type="number" class="form-control form-control-sm" id="cfg-captureHeight" min="120" max="1080" step="16" />
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label small" for="cfg-ffmpegPath">FFmpeg Executable Path</label>
+                        <input type="text" class="form-control form-control-sm font-monospace" id="cfg-ffmpegPath" placeholder="ffmpeg" />
+                    </div>
+
+                    <div class="col-12 d-flex flex-wrap gap-4 pt-1">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="cfg-showCompassOverlay" />
+                            <label class="form-check-label small" for="cfg-showCompassOverlay">Compass Overlay</label>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="cfg-showRangeRings" />
+                            <label class="form-check-label small" for="cfg-showRangeRings">Range Rings</label>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="cfg-showSeamGuides" />
+                            <label class="form-check-label small" for="cfg-showSeamGuides">Seam Guides</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Per-Camera Configuration Cards -->
+        <div id="cameras-container" class="d-flex flex-column gap-3"></div>
+    </div>
+
+    <!-- Sticky Live Preview -->
+    <div class="col-12 col-xl-5">
+        <div class="card pv-card pv-sticky-preview">
+            <div class="card-header pv-card-header d-flex justify-content-between align-items-center">
+                <h2 class="h6 mb-0 fw-semibold">Live Stitch Preview</h2>
+                <span class="small font-monospace text-secondary" id="cal-lut-ms">LUT ready</span>
+            </div>
+            <div class="card-body p-2 p-md-3">
+                <div class="pv-birdseye-frame">
+                    <img src="/stream/birdseye.mjpg" alt="Live calibration bird's-eye preview" class="img-fluid rounded" />
+                </div>
+                <div class="small text-secondary mt-3">
+                    <strong class="text-light">Field Calibration Tip:</strong> Enable <em>Seam Guides</em>, place a marker at 45° diagonals (NE, SE, SW, NW) around the T-post, and tune each camera's <strong>Tilt Down</strong>, <strong>Roll</strong>, <strong>Azimuth</strong>, and <strong>FOV</strong> until diagonal markers overlap cleanly with no ghosting.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/calibration.js" asp-append-version="true"></script>
+}

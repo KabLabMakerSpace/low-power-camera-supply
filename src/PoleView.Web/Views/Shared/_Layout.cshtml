@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PoleView 360°</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="pv-body">
+    <header>
+        <nav class="navbar navbar-expand-md pv-navbar border-bottom">
+            <div class="container-fluid px-3 px-lg-4">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" asp-controller="Home" asp-action="Index">
+                    <span class="pv-brand-dot"></span>
+                    <span>PoleView 360°</span>
+                    <span class="badge rounded-pill pv-badge-tech">Bird's-Eye Stitcher</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#pvNav" aria-controls="pvNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="pvNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
+                               asp-controller="Home" asp-action="Index">Live View</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Calibration" ? "active" : "")"
+                               asp-controller="Calibration" asp-action="Index">Cameras &amp; Calibration</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/stream/birdseye.mjpg" target="_blank" rel="noopener">Raw MJPEG</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/api/status" target="_blank" rel="noopener">Status JSON</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-2 small text-secondary" id="nav-live-pill">
+                        <span class="pv-status-dot pv-dot-live" id="nav-status-dot"></span>
+                        <span id="nav-status-text">Live</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="container-fluid px-3 px-lg-4 py-3">
+        @RenderBody()
+    </main>
+
+    <footer class="pv-footer border-top py-2 px-3 px-lg-4 small text-secondary d-flex justify-content-between flex-wrap gap-2">
+        <span>PoleView — 4-Camera Pole Bird's-Eye Stitcher (.NET 10 MVC)</span>
+        <span>Designed for the 4-Way Wyze Cam v3 T-Post Collar Mount</span>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
