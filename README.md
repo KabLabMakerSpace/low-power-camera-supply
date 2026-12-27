@@ -106,7 +106,7 @@ If a particular post is badly mushroomed or heavily painted, raise `tpost_cleara
 Both camera collar files expose:
 
 - **`emt_od = 17.93`** — 1/2" EMT outside diameter in millimeters
-- **`emt_clearance = 0.70`** — radial print / slip clearance. The default bore is **19.33 mm**. Raise `emt_clearance` if a printed collar drags on the conduit, then reprint.
+- **`emt_clearance = 1.20`** — radial print / slip clearance. The modeled bore is **20.33 mm**, and the rendered STL clear inscribed opening is about **20.32 mm**. That leaves roughly 1.2 mm radial margin over 17.93 mm EMT, including room for PETG/ASA hole shrinkage. Raise `emt_clearance` if a printed collar still drags on the conduit, then reprint.
 
 The 34 × 22 mm lug face and 1/4"-20 hole are unchanged, so `tpost_wyze_v3_shelf` and `tpost_cantex_fse_shelf` still bolt on.
 

@@ -141,9 +141,10 @@ module tpost_collar_with_lug(lug_h) {
 // the last assignment, so the power-box collar keeps the T-only cutout.
 wyze_emt_fit     = false;
 emt_od           = 17.93;  // 1/2" EMT OD, UL 797 / ANSI C80.3
-emt_clearance    = 0.70;   // Radial slip
+emt_clearance    = 1.20;   // Radial slip; leaves ~20.3 mm clear after FDM shrink
 emt_lead_extra   = 1.50;
 emt_screw_d      = 6.8;    // 1/4"-20 clearance
+emt_bore_fn      = 96;     // Fine facets so the STL inscribed bore stays open
 emt_bore_d       = emt_od + 2 * emt_clearance;
 emt_bore_r       = emt_bore_d / 2;
 emt_cx           = 0.0;
@@ -151,15 +152,15 @@ emt_cy           = (tpost_y_front + tpost_y_back) / 2;
 
 module emt_bore_cutout(h, extra = 0) {
     translate([emt_cx, emt_cy, 0])
-        cylinder(d = emt_bore_d + 2 * extra, h = h);
+        cylinder(d = emt_bore_d + 2 * extra, h = h, $fn = emt_bore_fn);
 }
 
 module emt_lead_in() {
     hull() {
         translate([emt_cx, emt_cy, -0.1])
-            cylinder(d = emt_bore_d + 2 * emt_lead_extra, h = 0.2);
+            cylinder(d = emt_bore_d + 2 * emt_lead_extra, h = 0.2, $fn = emt_bore_fn);
         translate([emt_cx, emt_cy, lead_in_h])
-            cylinder(d = emt_bore_d, h = 0.2);
+            cylinder(d = emt_bore_d, h = 0.2, $fn = emt_bore_fn);
     }
 }
 

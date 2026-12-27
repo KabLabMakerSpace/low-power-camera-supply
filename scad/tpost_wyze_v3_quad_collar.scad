@@ -43,7 +43,7 @@ include <tpost_collar_common.scad>
 // Assigned after the include so these values win over the shared defaults.
 wyze_emt_fit    = true;
 emt_od          = 17.93;  // UL 797 / ANSI C80.3 1/2" trade-size EMT OD
-emt_clearance   = 0.70;   // Radial slip clearance around the conduit
+emt_clearance   = 1.20;   // Radial slip; ~20.3 mm clear bore after FDM shrink
 emt_bore_d      = emt_od + 2 * emt_clearance;
 
 lug_h       = collar_h;  // Same 22 mm height as tpost_wyze_v3_collar
