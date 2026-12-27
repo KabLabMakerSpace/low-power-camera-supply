@@ -1,0 +1,40 @@
+name: Pole Surround v1
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "software/PoleSurroundV1/**"
+      - ".github/workflows/pole-surround-v1.yml"
+  pull_request:
+    paths:
+      - "software/PoleSurroundV1/**"
+      - ".github/workflows/pole-surround-v1.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: software/PoleSurroundV1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Install ffmpeg (for the capture test)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Build
+        run: dotnet build PoleSurroundV1.slnx --configuration Release
+
+      - name: Test
+        run: dotnet test PoleSurroundV1.slnx --configuration Release --no-build

@@ -1,0 +1,26 @@
+@model (string Mode, double AspectRatio, IReadOnlyList<CompassLabel> Labels)
+@{
+    var aspect = Model.AspectRatio.ToString("0.####", CultureInfo.InvariantCulture);
+}
+@if (Model.Mode == "topdown")
+{
+    <div class="stitched topdown" style="aspect-ratio:@aspect">
+        <img src="/stream/stitched/topdown" alt="Top-down view around the pole" />
+        @foreach (var l in Model.Labels)
+        {
+            <span class="mark @(l.IsCamera ? "cam" : "")" style="left:@l.XPercent.ToString("0.##", CultureInfo.InvariantCulture)%;top:@l.YPercent.ToString("0.##", CultureInfo.InvariantCulture)%">@l.Text</span>
+        }
+    </div>
+}
+else
+{
+    <div class="stitched surround">
+        <img src="/stream/stitched/surround" alt="360 surround view around the pole" style="aspect-ratio:@aspect" />
+        <div class="ruler">
+            @foreach (var l in Model.Labels)
+            {
+                <span class="tick @(l.IsCamera ? "cam" : "")" style="left:@l.XPercent.ToString("0.##", CultureInfo.InvariantCulture)%">@l.Text</span>
+            }
+        </div>
+    </div>
+}

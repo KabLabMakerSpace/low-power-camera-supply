@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Pole Surround v1</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" asp-controller="Home" asp-action="Index">Pole Surround <span>v1</span></a>
+        <nav>
+            <a asp-controller="Home" asp-action="Index">Live</a>
+            <a asp-controller="Cameras" asp-action="Index">Cameras</a>
+            <a asp-controller="Calibrate" asp-action="Index">Calibrate</a>
+        </nav>
+    </header>
+    <main class="page">
+        @RenderBody()
+    </main>
+    <footer class="foot">Concept build. Four Wyze Cam v3 cameras on the 4-way T-post collar, stitched in .NET 10.</footer>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
