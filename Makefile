@@ -18,6 +18,7 @@ SCAD_WZ_QUAD   := scad/tpost_wyze_v3_quad_collar.scad
 SCAD_WZ_QUAD_PIN := scad/tpost_wyze_v3_quad_pin.scad
 SCAD_CANTEX    := scad/tpost_cantex_fse_shelf.scad
 SCAD_TP_LIB := scad/tpost_collar_common.scad
+SCAD_GROMMET := scad/emt_snap_grommet.scad
 
 # OpenSCAD 2021.01 needs a display; wrap with xvfb-run when available.
 OPENSCAD_RUN := $(shell command -v xvfb-run >/dev/null 2>&1 && echo "xvfb-run -a $(OPENSCAD)" || echo "$(OPENSCAD)")
@@ -34,18 +35,22 @@ TP_STLS := $(DIST)/tpost_mount_collar.stl \
            $(DIST)/tpost_wyze_v3_quad_pin.stl \
            $(DIST)/tpost_cantex_fse_shelf.stl
 
+EMT_STLS := $(DIST)/emt_snap_grommet.stl
+
 IN_STLS := $(DIST)/indoor_base.stl \
            $(DIST)/indoor_lid.stl
 
-ALL_STLS := $(WP_STLS) $(TP_STLS)
+ALL_STLS := $(WP_STLS) $(TP_STLS) $(EMT_STLS)
 
-.PHONY: all weatherproof tpost indoor clean check
+.PHONY: all weatherproof tpost emt indoor clean check
 
-all: weatherproof tpost
+all: weatherproof tpost emt
 
 weatherproof: $(WP_STLS)
 
 tpost: $(TP_STLS)
+
+emt: $(EMT_STLS)
 
 indoor: $(IN_STLS)
 
@@ -80,6 +85,9 @@ $(DIST)/tpost_wyze_v3_quad_pin.stl: $(SCAD_WZ_QUAD_PIN) $(SCAD_TP_LIB) | $(DIST)
 	$(OPENSCAD_RUN) -o $@ $<
 
 $(DIST)/tpost_cantex_fse_shelf.stl: $(SCAD_CANTEX) | $(DIST)
+	$(OPENSCAD_RUN) -o $@ $<
+
+$(DIST)/emt_snap_grommet.stl: $(SCAD_GROMMET) | $(DIST)
 	$(OPENSCAD_RUN) -o $@ $<
 
 $(DIST)/indoor_base.stl: $(SCAD_IN) | $(DIST)
