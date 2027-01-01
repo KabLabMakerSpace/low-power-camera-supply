@@ -52,5 +52,6 @@ render "${ROOT}/scad/tpost_wyze_v3_shelf.scad"   "${DIST}/tpost_wyze_v3_shelf.st
 render "${ROOT}/scad/tpost_wyze_v3_quad_collar.scad" "${DIST}/tpost_wyze_v3_quad_collar.stl"
 render "${ROOT}/scad/tpost_wyze_v3_quad_pin.scad"    "${DIST}/tpost_wyze_v3_quad_pin.stl"
 render "${ROOT}/scad/tpost_cantex_fse_shelf.scad"    "${DIST}/tpost_cantex_fse_shelf.stl"
+render "${ROOT}/scad/emt_snap_grommet.scad"          "${DIST}/emt_snap_grommet.stl"
 
-echo "Wrote enclosure and T-post STLs to ${DIST}"
+echo "Wrote enclosure, T-post, and EMT grommet STLs to ${DIST}"

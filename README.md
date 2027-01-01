@@ -209,13 +209,48 @@ Assemble:
 
 Mount the 4-way collar above the power-box collar. [`scad/tpost_wyze_v3_quad_mount.scad`](scad/tpost_wyze_v3_quad_mount.scad) shows the assembled collar, four shelves, pin, and preview-only camera envelopes.
 
+## EMT cable grommet
+
+[`scad/emt_snap_grommet.scad`](scad/emt_snap_grommet.scad) → [`stl/emt_snap_grommet.stl`](stl/emt_snap_grommet.stl) is a snap-in grommet for a **3/8 in. (9.525 mm) hole drilled through the side wall of 1/2" EMT**. It keeps the camera cable off the sharp drilled edge where the cable leaves or enters the conduit.
+
+- **Saddled flange.** The 15 mm flange sits on the outside of the tube. Its underside follows the 17.93 mm conduit curve, so it seats all the way round instead of rocking.
+- **Snap fingers.** The barrel is split into four fingers. Their barbs stand 0.6 mm proud of the hole and catch on the inside of the 1.07 mm wall. The barb shoulder follows the tube's inner curve, so the grommet is held just as tightly across the tube as along it.
+- **Smooth throat.** A 4.6 mm throat in the flange, chamfered at the entry, carries a cable up to about 4 mm. Below it the bore opens to 6.4 mm so the fingers have room to flex in.
+
+Install:
+
+1. Drill a clean 3/8 in. hole in the side of the conduit and deburr both the outside and, as far as you can reach, the inside edge.
+2. Thread the cable through the grommet first, flange end toward the outside of the conduit. The bare-wire end of the camera power lead that goes to the screw terminals passes through easily.
+3. Push the fingers into the hole until they click past the inner wall and the flange sits down on the tube. Turn it so the flange lines up with the conduit.
+4. Point the hole down or to the side where you can, and leave a drip loop in the cable below the grommet so water runs off before it reaches the hole.
+
+Parameters at the top of the file:
+
+| Parameter | Default | Notes |
+| --- | --- | --- |
+| `hole_d` | 9.525 | Drilled hole, 3/8 in. |
+| `emt_od`, `emt_wall` | 17.93, 1.07 | 1/2" EMT outside diameter and wall |
+| `cable_d` | 4.0 | Cable jacket. The throat is this plus 2 × `cable_clearance` (0.30) |
+| `barrel_clearance` | 0.14 | Radial gap between the barrel and the hole. Raise it if the barrel itself drags in the hole |
+| `barb_depth` | 0.60 | How far the barbs catch past the hole edge. Lower it to 0.4–0.5 if the fingers are too hard to push in, raise it if the grommet pulls out of an oversize hole |
+| `grip_clearance` | 0.15 | Play between the barb shoulder and the inside of the wall |
+| `flange_d`, `flange_t` | 15.0, 3.0 | Flange size and thickness above the top line of the tube |
+| `cable_slit` | `false` | For a **TPU** print only: a thin slit through one side so a cable with plugs already on both ends can be pressed in from the side. The slit closes once the grommet is in the hole |
+
+Printing:
+
+- The STL is already in print orientation: flat top of the flange on the bed, fingers pointing up. No supports.
+- PETG or ASA, 0.20 mm layers (0.12–0.16 mm makes smoother barbs), 100% infill or 4+ perimeters so the fingers are solid.
+- A TPU print (95A) also works and seals better around the cable. Set `cable_slit = true` for a side-loading TPU grommet.
+- Drilled holes in thin steel often come out a little oversize or with a burr. Print one, try it, then adjust `barb_depth` or `barrel_clearance` before printing a batch.
+
 ## Print settings
 
 - Material: **PETG or ASA** (ASA if the parts sit in direct sun)
 - Layer height: 0.20 mm
 - Perimeters: **4 or more**
 - Infill: 30–40% (50% for the T-post collars)
-- Supports: none for the default orientations (weatherproof base floor down, weatherproof lid roof down, gasket flat, T-post collars with the post axis vertical and the flared entry on the bed, Wyze shelf flat on the bed, Cantex tab plate flat on the bed with the tab face down, lock pins flat on the bed)
+- Supports: none for the default orientations (weatherproof base floor down, weatherproof lid roof down, gasket flat, T-post collars with the post axis vertical and the flared entry on the bed, Wyze shelf flat on the bed, Cantex tab plate flat on the bed with the tab face down, lock pins flat on the bed, EMT grommet flange top on the bed)
 - Gasket: TPU, 0.20 mm layers, 100% infill, or skip it and use silicone cord
 
 ## Preview and download STLs
@@ -232,6 +267,7 @@ The default `pd65w_standard` printable meshes are committed in [`stl/`](stl/). O
 - [`stl/tpost_wyze_v3_quad_collar.stl`](stl/tpost_wyze_v3_quad_collar.stl)
 - [`stl/tpost_wyze_v3_quad_pin.stl`](stl/tpost_wyze_v3_quad_pin.stl)
 - [`stl/tpost_cantex_fse_shelf.stl`](stl/tpost_cantex_fse_shelf.stl)
+- [`stl/emt_snap_grommet.stl`](stl/emt_snap_grommet.stl)
 
 GitHub Actions automatically rebuilds these STLs and commits any changed files back to `main` when the OpenSCAD sources or build scripts change. You can preview and download the current parts from the repository without rendering them locally.
 
@@ -258,6 +294,7 @@ That writes:
 - `stl/tpost_wyze_v3_quad_collar.stl`
 - `stl/tpost_wyze_v3_quad_pin.stl`
 - `stl/tpost_cantex_fse_shelf.stl`
+- `stl/emt_snap_grommet.stl`
 
 `make check` also confirms the three weatherproof STLs are present, sit on the print bed, and that the assembled lid and gasket do not collide with the base.
 
@@ -303,13 +340,16 @@ openscad -o stl/tpost_wyze_v3_quad_pin.stl \
 
 openscad -o stl/tpost_cantex_fse_shelf.stl \
   scad/tpost_cantex_fse_shelf.scad
+
+openscad -o stl/emt_snap_grommet.stl \
+  scad/emt_snap_grommet.scad
 ```
 
 On a headless machine, prefix OpenSCAD with `xvfb-run -a`.
 
 ## GitHub Actions
 
-Pull requests run [`.github/workflows/build-stl.yml`](.github/workflows/build-stl.yml), which renders the default `pd65w_standard` weatherproof base, lid, and gasket from their standalone SCAD files, plus the T-post mounts, checks that the meshes are valid, and stores them as workflow artifacts.
+Pull requests run [`.github/workflows/build-stl.yml`](.github/workflows/build-stl.yml), which renders the default `pd65w_standard` weatherproof base, lid, and gasket from their standalone SCAD files, plus the T-post mounts and the EMT grommet, checks that the meshes are valid, and stores them as workflow artifacts.
 
 Pushes to `main` that touch the OpenSCAD sources, `Makefile`, export scripts, or the workflow itself, and a manual **workflow_dispatch** run, rebuild the same STLs and commit any changed files under `stl/` back to `main`. The workflow skips the commit when the meshes are already up to date.
 
@@ -336,6 +376,7 @@ scad/tpost_wyze_v3_quad_collar.scad  4-way Wyze Cam v3 T-post collar
 scad/tpost_wyze_v3_quad_pin.scad     longer lock pin for the 4-way collar
 scad/tpost_wyze_v3_quad_mount.scad   4-way collar / shelves / pin preview
 scad/tpost_cantex_fse_shelf.scad    compact Cantex FSE tab plate for the Wyze camera collar
+scad/emt_snap_grommet.scad          snap-in cable grommet for a 3/8" hole in 1/2" EMT
 stl/                               committed printable STLs for GitHub preview
 Makefile                           local STL export into stl/
 scripts/export-stl.sh              same export without make
